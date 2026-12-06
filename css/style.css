@@ -222,7 +222,7 @@ h1,h2,h3{margin:0;line-height:1.15;text-wrap:balance}
 .chip.pic{width:calc(33.3% - 6px)}
 @media(min-width:760px){.chip.pic{width:calc(20% - 7px);max-width:150px}}
 #reset,.link{min-height:44px;padding:0 12px}
-.hole{min-height:36px}
+.hole{min-height:40px}
 .ord-b{min-width:44px;min-height:44px}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hero{background:#2a3a8a}:root:not([data-theme=light]) .subj-b{background:#2a3a8a}}
 :root[data-theme=dark] .hero,:root[data-theme=dark] .subj-b{background:#2a3a8a}
