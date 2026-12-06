@@ -12,9 +12,10 @@
   const parse = l => { const m = /^([A-Za-z]+?)(\d)?$/.exec(l); return m ? { t: m[1], sup: m[2] || '' } : { t: l, sup: '' }; };
   const half = t => ({ w: 5.6 * t.length + 3, h: 10 });
 
-  MDK.molWidth = item => { const xs = item.s.a.map(a => a[0]); return Math.max(...xs) - Math.min(...xs); };
+  MDK.molWidth = item => { if (item.img) return item.img.w / U; const xs = item.s.a.map(a => a[0]); return Math.max(...xs) - Math.min(...xs); };
 
   MDK.render = function (item, cls) {
+    if (item.img) { const g = item.img; return `<svg direction="ltr" class="mol img ${cls || ''}" viewBox="0 0 ${g.w} ${g.h}" style="--w:${g.w}px" role="img" aria-label="${MDK.esc(item.name || 'תמונה')}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" font-family="inherit">${g.body}</svg>`; }
     const s = item.s, A = s.a;
     const xs = A.map(a => a[0]), ys = A.map(a => a[1]);
     const minX = Math.min(...xs), minY = Math.min(...ys);

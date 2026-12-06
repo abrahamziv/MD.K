@@ -84,7 +84,7 @@
       </section>
       <h2 class="land-h">תרגול</h2>
       ${ds.length ? `<div class="deck-list">${ds.map(d => { const st = stats([d]);
-        return `<button class="deck-card" data-deck="${esc(d.id)}"><span class="dc-t">${esc(d.title)}</span>
+        return `<button class="deck-card" data-deck="${esc(d.id)}"><span class="dc-t">${esc(d.title)}${d.draft ? ' <b class="draft">טיוטה</b>' : ''}</span>
           <span class="muted">${esc(d.subtitle)} · ${d.items.length} כרטיסים · ${st.mast}/${st.total} נשלטו</span></button>`; }).join('')}</div>`
         : `<div class="panel soon-pg"><div class="soon-ic" aria-hidden="true">🚧</div><h3>עוד אין חומר לפרק הזה</h3><p class="muted">מוסיפים אותו בהדרגה.</p></div>`}
     </main>`;
@@ -112,7 +112,7 @@
       ${sibs.length > 1 ? `<nav class="decks">${sibs.map(x => `<button class="deck-tab" aria-pressed="${x.id === d.id}" data-deck="${esc(x.id)}">${esc(x.title)}</button>`).join('')}</nav>` : ''}
       <section class="panel">
         <div class="deck-head">
-          <div><h2>${esc(d.title)}</h2><p class="muted">${esc(d.subtitle)} · ${items.length} כרטיסים</p></div>
+          <div><h2>${esc(d.title)}${d.draft ? ' <b class="draft">טיוטה</b>' : ''}</h2><p class="muted">${esc(d.subtitle)} · ${items.length} כרטיסים${d.pages ? ` · עמ׳ ${esc(d.pages)}` : ''}</p></div>
           <button class="btn ghost" id="browse">עיון בכרטיסים</button>
         </div>
         <div class="mastery"><div class="bar"><i style="width:${(mast / items.length * 100).toFixed(0)}%"></i></div>
@@ -151,7 +151,8 @@
     app.querySelector('#reset').onclick = () => confirmBox('לאפס את כל ההתקדמות בחפיסה הזו?', () => { P.reset(d.id); S.weak = false; save(); home(); });
     app.querySelector('#go').onclick = () => {
       const items = pool();
-      if (items.length < 2) { const w = app.querySelector('#warn'); w.hidden = false; w.textContent = 'צריך לפחות 2 כרטיסים. בחרי עוד נושאים.'; return; }
+      const min = MDK.types[d.type].min;
+      if (items.length < min) { const w = app.querySelector('#warn'); w.hidden = false; w.textContent = min > 1 ? `צריך לפחות ${min} כרטיסים. בחרי עוד נושאים.` : 'אין כרטיסים לתרגול.'; return; }
       play(items);
     };
   }
@@ -195,30 +196,26 @@
     app.querySelector('#again').onclick = () => play(items);
     app.querySelector('#menu').onclick = home;
     const am = app.querySelector('#again-missed');
-    if (am) am.onclick = () => play(missed.length >= 2 ? missed : [...missed, ...(deck().type === 'table' ? deck().items.filter(x => x !== missed[0]).slice(0, 1) : MDK.distractors(deck(), missed[0], 1))]);
+    if (am) am.onclick = () => { const need = MDK.types[deck().type].min; play(missed.length >= need ? missed : [...missed, ...deck().items.filter(x => !missed.includes(x)).slice(0, need - missed.length)]); };
   }
 
   /* ---------- browse ---------- */
+  const stat = it => { const r = P.item(S.deck, it.id), n = r.c + r.w; return `${n ? `${r.c}/${n}` : ''}${P.mastered(S.deck, it.id) ? ' ✓' : ''}`; };
   function card(it) {
     const r = P.item(S.deck, it.id), n = r.c + r.w, d = deck();
-    const head = d.type === 'table'
-      ? `<div class="fname" dir="ltr" lang="en">${MDK.fmt(MDK.cellList(it, d.cols[0].id).join(', '))}</div><div class="vals" dir="ltr" lang="en">${d.cols.slice(1).map(c => MDK.fmt(MDK.cellList(it, c.id).join(', '))).join('<br>')}</div>`
-      : `<div class="fpic">${MDK.render(it)}</div><div class="fname" dir="ltr" lang="en">${esc(it.name)}</div>`;
-    return `<div class="fcard">${head}
+    return `<div class="fcard">${MDK.types[d.type].card(it, d)}
       <div class="fstat">${n ? `${r.c}/${n} נכון${P.mastered(S.deck, it.id) ? ' · <b class="okc">נשלט</b>' : ''}` : 'עוד לא תורגל'}</div></div>`;
   }
   function browse() {
     stop();
-    const d = deck(), isT = d.type === 'table';
-    const tableView = () => `<div class="twrap"><table class="tbl" dir="ltr" lang="en"><thead><tr>${d.cols.map(c => `<th>${esc(c.label)}</th>`).join('')}<th></th></tr></thead><tbody>${d.items.map(it => {
-      const r = P.item(d.id, it.id), n = r.c + r.w;
-      return `<tr>${d.cols.map(c => `<td>${MDK.fmt(MDK.cellList(it, c.id).join(', '))}</td>`).join('')}<td class="muted" dir="rtl">${n ? `${r.c}/${n}` : ''}${P.mastered(d.id, it.id) ? ' ✓' : ''}</td></tr>`; }).join('')}</tbody></table></div>`;
+    const d = deck(), T = MDK.types[d.type], cats = Object.entries(d.cats);
+    const body = T.browse ? T.browse(d, stat)
+      : cats.length ? cats.map(([k, l]) => { const its = d.items.filter(x => x.cat === k);
+          return its.length ? `<h3 class="cat-h"><span class="sw c-${k}"></span>${esc(l)}</h3><div class="grid">${its.map(card).join('')}</div>` : ''; }).join('')
+      : `<div class="grid">${d.items.map(card).join('')}</div>`;
     app.innerHTML = `<div class="play"><div class="playbar"><button class="icon x" aria-label="חזרה">✕</button>
-      <h2 class="pb-title">${esc(d.title)}</h2>${isT ? '' : hintBtn()}</div>
-      <main class="wrap">${isT ? tableView() : Object.entries(d.cats).map(([k, l]) => {
-        const its = d.items.filter(x => x.cat === k);
-        return its.length ? `<h3 class="cat-h"><span class="sw c-${k}"></span>${esc(l)}</h3><div class="grid">${its.map(card).join('')}</div>` : '';
-      }).join('')}</main></div>`;
+      <h2 class="pb-title">${esc(d.title)}</h2>${d.type === 'structure' ? hintBtn() : ''}</div>
+      <main class="wrap">${body}</main></div>`;
     window.scrollTo(0, 0);
     app.querySelector('.x').onclick = home;
     const ht = app.querySelector('.hint-tg'); if (ht) ht.onclick = () => setHints(!S.hints);

@@ -20,6 +20,7 @@ for (const d of structureDecks) test(`deck "${d.id}" is well-formed`, () => {
     assert.ok(it.name, `${w}: no name`);
     assert.ok(it.cat in d.cats, `${w}: unknown cat "${it.cat}"`);
     for (const c of it.confuse || []) { assert.ok(ids.includes(c), `${w}: confuse -> unknown "${c}"`); assert.notEqual(c, it.id, `${w}: confuses itself`); }
+    if (it.img) { assert.ok(it.img.w > 0 && it.img.h > 0 && typeof it.img.body === 'string', `${w}: bad img`); assert.doesNotThrow(() => MDK.render(it)); continue; }
     const { a, b, h = [] } = it.s;
     assert.ok(a.length > 0, `${w}: no atoms`);
     a.forEach(x => assert.ok(typeof x[0] === 'number' && typeof x[1] === 'number' && typeof x[2] === 'string', `${w}: bad atom ${JSON.stringify(x)}`));
@@ -87,4 +88,53 @@ test('table: many-to-many cells accept every correct answer', () => {
 
 test('every game declares types that match some deck, and every deck has a game', () => {
   for (const d of decks) assert.ok(MDK.gamesFor(d).length >= 1, `deck "${d.id}" has no game`);
+});
+
+/* ---------- chapter decks: metadata + per-type rules (docs/FORMATS.md) ---------- */
+const chapterDecks = decks.filter(d => d.chapter != null);
+const mk = (cond, msg) => assert.ok(cond, msg);
+const goodText = (v, max, w) => { mk(typeof v === 'string' && v.trim() === v && v.length > 0 && v.length <= max, `${w}: bad text ${JSON.stringify(v)} (max ${max})`); MDK.fmt(v);
+  mk(!/[_^]/.test(v.replace(/\^[^^]+\^|_[^_]+_/g, '')), `${w}: stray ^ or _ in ${JSON.stringify(v)}`); };
+
+for (const d of chapterDecks) test(`deck "${d.id}": chapter metadata`, () => {
+  const subj = MDK.subjects[d.subject];
+  mk(subj && subj.chapters.some(c => c.n === d.chapter), `chapter ${d.chapter} not in syllabus of "${d.subject}"`);
+  mk(['structure', 'table', 'pairs', 'order', 'sort', 'diagram'].includes(d.type), `unknown type "${d.type}"`);
+  mk(MDK.types[d.type], `type "${d.type}" not registered`);
+  mk(/^ch\d\d-[a-z0-9-]+$/.test(d.id) || d.id === 'functional-groups' || d.id.startsWith('enzyme') || d.id === 'coenzymes', `id "${d.id}" should look like ch03-slug`);
+  if (d.draft !== undefined) { mk(typeof d.draft === 'boolean'); mk(d.pages && d.source, 'draft decks need source and pages'); }
+  mk(d.title && d.subtitle, 'title/subtitle');
+});
+
+for (const d of decks.filter(x => x.type === 'pairs')) test(`pairs deck "${d.id}"`, () => {
+  mk(d.labels && d.labels.a && d.labels.b, 'labels.a / labels.b'); mk(d.items.length >= 4, '>= 4 items');
+  const as = new Set();
+  for (const it of d.items) { const w = `item "${it.id}"`; goodText(it.a, 40, w + '.a'); goodText(it.b, 110, w + '.b'); mk(!as.has(it.a), `${w}: duplicate a`); as.add(it.a); }
+  mk(new Set(d.items.map(i => i.id)).size === d.items.length, 'duplicate ids');
+  mk(new Set(d.items.map(i => i.b)).size >= 2, 'all b identical: nothing to match');
+});
+
+for (const d of decks.filter(x => x.type === 'order')) test(`order deck "${d.id}"`, () => {
+  mk(d.items.length >= 1, '>= 1 item'); mk(new Set(d.items.map(i => i.id)).size === d.items.length, 'duplicate ids');
+  for (const it of d.items) { const w = `item "${it.id}"`; mk(it.title, w + ': title'); mk(it.steps.length >= 3 && it.steps.length <= 14, `${w}: 3-14 steps`);
+    it.steps.forEach(x => goodText(x, 70, w)); mk(new Set(it.steps).size === it.steps.length, `${w}: duplicate steps`); }
+});
+
+for (const d of decks.filter(x => x.type === 'sort')) test(`sort deck "${d.id}"`, () => {
+  const gs = Object.keys(d.groups); mk(gs.length >= 2 && gs.length <= 5, '2-5 groups'); mk(d.items.length >= 6, '>= 6 items');
+  mk(new Set(d.items.map(i => i.id)).size === d.items.length, 'duplicate ids'); mk(new Set(d.items.map(i => i.text)).size === d.items.length, 'duplicate texts');
+  for (const it of d.items) { goodText(it.text, 40, `item "${it.id}"`); mk(gs.includes(it.group), `item "${it.id}": unknown group`); }
+  for (const g of gs) mk(d.items.filter(i => i.group === g).length >= 2, `group "${g}" needs >= 2 items`);
+});
+
+for (const d of decks.filter(x => x.type === 'diagram')) test(`diagram deck "${d.id}"`, () => {
+  mk(d.items.length >= 1, '>= 1 item'); mk(new Set(d.items.map(i => i.id)).size === d.items.length, 'duplicate ids');
+  for (const it of d.items) {
+    const w = `diagram "${it.id}"`, ids = it.nodes.map(n => n.id);
+    mk(it.w >= 1 && it.h >= 1, w + ': w/h'); mk(new Set(ids).size === ids.length, w + ': duplicate node ids');
+    mk(new Set(it.nodes.map(n => n.text)).size === it.nodes.length, w + ': duplicate node texts');
+    for (const n of it.nodes) { goodText(n.text, 30, w); mk(n.x >= 0 && n.x <= it.w - 1 && n.y >= 0 && n.y <= it.h - 1, `${w}: node "${n.id}" outside grid`); mk(!n.kind || ['box', 'oval', 'plain'].includes(n.kind), w + ': kind'); }
+    for (const [f, t, l] of it.edges) { mk(ids.includes(f) && ids.includes(t), `${w}: edge ${f}->${t} unknown node`); if (l) goodText(l, 24, w + ' edge'); }
+    mk(it.blanks.length >= 3 && it.blanks.length <= 8 && it.blanks.every(b => ids.includes(b)), w + ': 3-8 blanks, all real nodes');
+  }
 });

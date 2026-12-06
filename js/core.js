@@ -1,7 +1,7 @@
 /* MD.K — core: registries, storage, progress, helpers.
    Decks call MDK.registerDeck({...}); games call MDK.registerGame({...}). */
 window.MDK = (function () {
-  const decks = {}, games = {}, subjects = {};
+  const decks = {}, games = {}, subjects = {}, types = {};
 
   const store = {
     get(k, d) { try { const v = localStorage.getItem('mdk.' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
@@ -78,7 +78,9 @@ window.MDK = (function () {
 
   return {
     fmt, cellList, tableQ,
-    decks, games, subjects, store, progress, shuffle, esc, pick, distractors,
+    decks, types, games, subjects, store, progress, shuffle, esc, pick, distractors,
+    /* a deck type tells the app shell how to show a row/card and how many items a round needs at least */
+    registerType(t) { types[t.id] = Object.assign({ min: 2 }, t); },
     registerSubject(x) { subjects[x.id] = x; },
     registerDeck(d) { d.type = d.type || 'structure'; d.cats = d.cats || {}; decks[d.id] = d; },
     gamesFor(deck) { return Object.values(games).filter(g => (g.types || ['structure']).includes(deck.type)); },
