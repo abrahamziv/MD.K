@@ -4,6 +4,9 @@
   const S = Object.assign({ deck: Object.keys(MDK.decks)[0], game: 'mcq', dir: 's2n', n: 10, cats: [], hints: false, weak: false },
     MDK.store.get('settings', {}));
   if (!MDK.decks[S.deck]) S.deck = Object.keys(MDK.decks)[0];
+  if (![0, 10, 20].includes(+S.n)) S.n = 10;                          // corrupt saved setting
+  S.n = +S.n;
+  if (!Array.isArray(S.cats)) S.cats = [];
   const save = () => MDK.store.set('settings', S);
   const deck = () => MDK.decks[S.deck];
   let running = null, lastPool = null;   // lastPool: what 'another round' replays (not just the missed set)
@@ -163,7 +166,7 @@
   /* ---------- play ---------- */
   function play(items) {
     stop();
-    const d = deck(), n = Math.min(S.n || items.length, items.length);
+    const d = deck(), n = Math.min(+S.n || items.length, items.length);
     app.innerHTML = `<div class="play">
       <div class="playbar"><button class="icon x" aria-label="יציאה">✕</button>
         <div class="meter"><i></i></div><span class="count"></span>${d.type === 'structure' ? hintBtn() : ''}</div>

@@ -13,7 +13,7 @@ MDK.registerGame({
       ctx.setProgress(i, qs.length);
       cur = qs[i]; q = MDK.tableQ(deck, cur); locked = false;
       stage.innerHTML = `<div class="q fade">
-        <p class="ask">נתון <b dir="ltr" lang="en">${esc(label(q.from))}</b> — מה <b dir="ltr" lang="en">${esc(label(q.to))}</b>?</p>
+        <p class="ask">נתון <b dir="ltr" lang="en">${fmt(label(q.from))}</b> — מה <b dir="ltr" lang="en">${fmt(label(q.to))}</b>?</p>
         <div class="prompt name tprompt" dir="ltr" lang="en"><span>${fmt(q.prompt)}</span></div>
         <div class="opts s2n">${q.options.map((o, k) => `<button class="opt txt" data-v="${esc(o)}"><span class="key">${k + 1}</span><span dir="ltr" lang="en">${fmt(o)}</span></button>`).join('')}</div>
         <div class="after" aria-live="polite"></div></div>`;
@@ -35,7 +35,7 @@ MDK.registerGame({
         const all = [...q.good].map(v => fmt(v)).join(' · ');
         after.innerHTML = `<p class="verdict bad">לא בדיוק. התשובה הנכונה: <b dir="ltr" lang="en">${all}</b></p><button class="btn primary next">הבא</button>`;
         after.querySelector('.next').addEventListener('click', next);
-        after.querySelector('.next').focus({ preventScroll: true });
+        { const nb = after.querySelector('.next'); nb.focus({ preventScroll: true }); nb.scrollIntoView({ block: 'nearest' }); }
       }
     }
     function next() { clearTimeout(timer); i++; show(); }

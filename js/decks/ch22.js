@@ -53,24 +53,6 @@ MDK.registerDeck({
 });
 
 MDK.registerDeck({
-  id: 'ch22-aa-pathways-order', subject: 'biochem', chapter: 22, type: 'order',
-  title: 'מסלולים קצרים בביוסינתזה של חומצות אמינו', subtitle: 'כפי שמתואר בטקסט של 22.2',
-  source: 'Lehninger 8th ed., §22.2 (running text only)',
-  pages: '2833-2840', draft: true,
-  items: [
-    { id: 'serine', title: 'Serine from 3-phosphoglycerate',
-      steps: ['3-Phosphoglycerate', '3-Phosphohydroxypyruvate', '3-Phosphoserine', 'Serine'],
-      note: 'דהידרוגנאז (NAD^+^), טרנסאמינציה מגלוטמט, פוספטאז' },
-    { id: 'cysteine-mammals', title: 'Cysteine in mammals (sulfur from methionine, carbons from serine)',
-      steps: ['Methionine', 'S-Adenosylmethionine', 'S-Adenosylhomocysteine', 'Homocysteine', 'Cystathionine', 'Cysteine'],
-      note: 'הומוציסטאין + סרין, cystathionine β-synthase; ואז cystathionine δ-lyase' },
-    { id: 'proline-mammals', title: 'Proline from arginine in mammals',
-      steps: ['Arginine', 'Ornithine', 'Glutamate γ-semialdehyde', 'Δ^1^-Pyrroline-5-carboxylate', 'Proline'],
-      note: 'arginase; ornithine δ-aminotransferase; ציקליזציה ספונטנית' }
-  ]
-});
-
-MDK.registerDeck({
   id: 'ch22-aa-biosynthesis-facts', subject: 'biochem', chapter: 22, type: 'pairs',
   title: 'ביוסינתזה של חומצות אמינו: מושגים מרכזיים', subtitle: 'התאימי מושג לתפקידו',
   source: 'Lehninger 8th ed., §22.2 (running text and Summary 22.2)',

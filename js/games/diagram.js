@@ -160,8 +160,8 @@
   const full = it => `<div class="dg-wrap" dir="ltr">${renderDiagram(it)}</div>`;
   MDK.registerType({
     id: 'diagram', min: 1,
-    card: it => `<div class="dg-card"><div class="fname" dir="ltr" lang="en">${esc(it.title)}</div>${full(it)}</div>`,
-    browse: (d, stat) => d.items.map(it => `<section class="dg-sec"><h3 class="dg-h" dir="ltr" lang="en">${esc(it.title)} <small class="muted" dir="rtl">${stat ? stat(it) : ''}</small></h3>${full(it)}</section>`).join('')
+    card: it => `<div class="dg-card"><div class="fname" dir="ltr" lang="en">${MDK.fmt(it.title)}</div>${full(it)}</div>`,
+    browse: (d, stat) => d.items.map(it => `<section class="dg-sec"><h3 class="dg-h" dir="ltr" lang="en">${MDK.fmt(it.title)} <small class="muted" dir="rtl">${stat ? stat(it) : ''}</small></h3>${full(it)}</section>`).join('')
   });
 
   /* ---------- game ---------- */
@@ -184,7 +184,7 @@
         let wrong = false, left = hidden.length; sel = null;
         const chips = sh(hidden).map(id => `<button class="chip dchip" dir="ltr" lang="en" data-id="${MDK.esc(id)}">${fmt(node(id).text)}</button>`).join('');
         stage.innerHTML = `<div class="dgame fade"><p class="ask">גררי כל תווית לחור שלה בתרשים (או הקישי על תווית ואז על החור)</p>
-          <div class="dg-title" dir="ltr" lang="en">${MDK.esc(it.title)}</div>
+          <div class="dg-title" dir="ltr" lang="en">${MDK.fmt(it.title)}</div>
           <div class="dg-wrap" dir="ltr">${renderDiagram(it, { hide: hidden })}</div>
           <div class="tray dg-tray">${chips}</div></div>`;
         const root = stage.firstElementChild, wrapEl = root.querySelector('.dg-wrap'), tray = root.querySelector('.tray');

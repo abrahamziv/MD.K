@@ -4,7 +4,7 @@ window.MDK = (function () {
   const decks = {}, games = {}, subjects = {}, types = {};
 
   const store = {
-    get(k, d) { try { const v = localStorage.getItem('mdk.' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    get(k, d) { try { const v = localStorage.getItem('mdk.' + k); const r = v ? JSON.parse(v) : d; return r == null ? d : r; } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem('mdk.' + k, JSON.stringify(v)); } catch (e) {} }
   };
 

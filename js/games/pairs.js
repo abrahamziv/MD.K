@@ -201,7 +201,7 @@
         else {
           after.innerHTML = `<p class="verdict bad">לא בדיוק. התשובה הנכונה: <b dir="ltr" lang="en">${[...q.good].map(v => fmt(v)).join(' · ')}</b></p><button class="btn primary next">הבא</button>`;
           after.querySelector('.next').addEventListener('click', next);
-          after.querySelector('.next').focus({ preventScroll: true });
+          { const nb = after.querySelector('.next'); nb.focus({ preventScroll: true }); nb.scrollIntoView({ block: 'nearest' }); }
         }
       }
       function next() { clearTimeout(timer); i++; show(); }

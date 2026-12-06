@@ -29,7 +29,7 @@ MDK.registerGame({
       };
       const chips = MDK.shuffle(set).map(it => { const b = blank.get(it.id); return MDK.cellList(it, b.col)[b.idx]; });
       stage.innerHTML = `<div class="tfill fade"><p class="ask">גררי כל מונח לחור שלו (או הקישי על מונח ואז על החור)</p>
-        <div class="twrap"><table class="tbl" dir="ltr"><thead><tr>${deck.cols.map(c => `<th>${esc(c.label)}</th>`).join('')}</tr></thead>
+        <div class="twrap"><table class="tbl" dir="ltr"><thead><tr>${deck.cols.map(c => `<th>${fmt(c.label)}</th>`).join('')}</tr></thead>
         <tbody>${set.map(it => `<tr data-row="${esc(it.id)}">${deck.cols.map(c => cell(it, c)).join('')}</tr>`).join('')}</tbody></table></div>
         <div class="tray tfill-tray">${chips.map(v => `<button class="chip tchip" dir="ltr" lang="en" data-v="${esc(v)}">${fmt(v)}</button>`).join('')}</div></div>`;
 

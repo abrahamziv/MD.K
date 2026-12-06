@@ -291,12 +291,12 @@ async function deckTask(s, d, DATA, o) {
   const games = DATA.games[d.id];
   await T(s, 'decks', `${d.id} [${d.type}] ${games.join('+')} ${o.mode}`, async r => {
     await openDeck(s, d);
-    for (let gi = 0; gi < games.length; gi++) {
-      const g = games[gi];
-      const dir = d.type === 'structure' ? ['s2n', 'n2s', 'mix'][(o.i + gi) % 3] : null;
+    const runs = d.type === 'structure' ? [['mcq', 's2n'], ['mcq', 'n2s'], ['dnd', 's2n'], ['dnd', 'n2s'], ['dnd', 'mix']].filter(x => games.includes(x[0])) : games.map(g => [g, null]);
+    for (let gi = 0; gi < runs.length; gi++) {
+      const [g, dir] = runs[gi];
       const orderMethods = [['drag', 'buttons', 'keys'], ['buttons', 'keys', 'drag'], ['keys', 'drag', 'buttons']][o.i % 3];
       const base0 = await lc(s);
-      const { sum } = await runGame(s, d, g, { mode: o.mode, dir, first: o.first && gi === 0, orderMethods }, r);
+      const { sum } = await runGame(s, d, g, { mode: o.mode, dir, first: o.first, orderMethods }, r);
       void sum;
       await press(s, '#menu'); await s.page.waitForSelector('#go');
       const after = await lc(s);

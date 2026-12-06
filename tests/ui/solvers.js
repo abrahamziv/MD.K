@@ -15,17 +15,20 @@ class Input {
       await send('touchStart', [{ x, y, id: ++this.tid }]); await sleep(30); await send('touchEnd', []);
     } else await this.page.mouse.click(x, y);
   }
-  async drag(x1, y1, x2, y2, steps = 10) {
+  async drag(x1, y1, x2, y2, steps = 10, retarget) {   /* retarget(): async () => {x,y} of the target NOW (the page may auto-scroll while a chip is held near an edge) */
     if (this.kind === 'mouse') {
       const m = this.page.mouse;
       await m.move(x1, y1); await m.down(); await m.move(x1 + (x2 > x1 ? 8 : -8), y1 + (y2 > y1 ? 8 : -8), { steps: 2 });
-      await m.move(x2, y2, { steps }); await sleep(30); await m.up();
+      await m.move(x2, y2, { steps }); await sleep(60);
+      if (retarget) for (let k = 0; k < 3; k++) { const t = await retarget(); if (!t || (Math.abs(t.x - x2) < 2 && Math.abs(t.y - y2) < 2)) break; x2 = t.x; y2 = t.y; await m.move(x2, y2, { steps: 3 }); await sleep(60); }
+      await m.up();
     } else {
       const tid = ++this.tid, send = (type, x, y) => this.cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y, id: tid }] });
       await send('touchStart', x1, y1);
       await send('touchMove', x1 + (x2 > x1 ? 8 : -8), y1 + (y2 > y1 ? 8 : -8));
       for (let i = 1; i <= steps; i++) { await send('touchMove', x1 + (x2 - x1) * i / steps, y1 + (y2 - y1) * i / steps); await sleep(8); }
-      await sleep(30);
+      await sleep(60);
+      if (retarget) for (let k = 0; k < 3; k++) { const t = await retarget(); if (!t || (Math.abs(t.x - x2) < 2 && Math.abs(t.y - y2) < 2)) break; x2 = t.x; y2 = t.y; await send('touchMove', x2, y2); await sleep(60); }
       await send('touchEnd', x2, y2);
     }
   }
@@ -56,7 +59,7 @@ function planFn({ deck, game, wrong }) {
   if (game === 'mcq' || game === 'tmcq' || game === 'pmcq') {
     const opts = [...stage.querySelectorAll('.opt')];
     const nextBtn = stage.querySelector('.after .next');
-    if (nextBtn) return { state: 'next', rect: rect(nextBtn) };
+    if (nextBtn) { const r0 = nextBtn.getBoundingClientRect(), offscreen = r0.bottom > innerHeight || r0.top < 0; nextBtn.scrollIntoView({ block: 'nearest' }); return { state: 'next', offscreen, rect: rect(nextBtn) }; }
     if (!opts.length) return { state: 'wait' };
     if (opts.every(o => o.disabled)) return { state: 'after-ok' };
     let good;
@@ -170,6 +173,7 @@ function planFn({ deck, game, wrong }) {
     const wb = wrapEl.getBoundingClientRect(), r = t.drop.getBoundingClientRect();
     wrapEl.scrollLeft += (r.left + r.width / 2) - (wb.left + wb.width / 2);
   }
+  window.__mdkTgt = t.drop;
   const from = rect(c.el), to = rect(t.drop);
   const hitT = document.elementFromPoint(to.x, to.y), hitC = document.elementFromPoint(from.x, from.y);
   return {
@@ -198,10 +202,11 @@ function stateFn() {
 async function solveGeneric(page, deck, game, opts) {
   const { input } = opts, t0 = Date.now(), timeout = opts.timeout || 90000;
   const stat = { actions: 0, wrongDrops: 0, feedbackSeen: 0, retries: 0, obscured: 0, notes: [] };
-  let stuck = 0, lastSig = '', acts = 0;
+  let stuck = 0, lastSig = '', acts = 0, lastPlan = null;
   while (Date.now() - t0 < timeout) {
     const wantWrong = opts.wrongEvery && acts % opts.wrongEvery === opts.wrongEvery - 1 && stat.wrongDrops < (opts.maxWrong || 3);
     const p = await page.evaluate(planFn, { deck, game, wrong: !!wantWrong }).catch(e => ({ state: 'error', msg: 'evaluate: ' + e.message }));
+    lastPlan = p;
     if (p.state === 'summary') return stat;
     if (p.state === 'error') throw new Error('planner: ' + p.msg);
     if (p.state === 'nostage') throw new Error('stage vanished');
@@ -209,7 +214,7 @@ async function solveGeneric(page, deck, game, opts) {
       if (p.state === 'after-ok') await page.keyboard.press('Enter');   /* skip the 750 ms auto-advance via the documented key */
       await sleep(60); continue;
     }
-    if (p.state === 'next') { await input.tap(p.rect.x, p.rect.y); await sleep(40); continue; }
+    if (p.state === 'next') { if (p.offscreen) stat.notes.push('after a wrong answer the Next button / verdict is below the fold (had to scroll)'); await input.tap(p.rect.x, p.rect.y); await sleep(40); continue; }
     if (p.state === 'opt') {
       /* mcq family: alternate real click / keyboard 1-4 */
       const useKey = acts % 2 === 1; acts++;
@@ -239,14 +244,15 @@ async function solveGeneric(page, deck, game, opts) {
     const before = await page.evaluate(stateFn);
     const mode = stuck >= 2 ? (stuck % 2 ? 'tap' : 'drag') : opts.mode === 'mixed' ? (acts % 2 ? 'tap' : 'drag') : opts.mode;
     if (mode === 'tap') { await input.tap(p.from.x, p.from.y); await sleep(40); await input.tap(p.to.x, p.to.y); }
-    else await input.drag(p.from.x, p.from.y, p.to.x, p.to.y);
+    else await input.drag(p.from.x, p.from.y, p.to.x, p.to.y, 10, () => page.evaluate(() => { const e = window.__mdkTgt; if (!e || !e.isConnected) return null; const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }));
     stat.actions++;
     let after = await page.evaluate(stateFn);
     for (let w = 0; w < 12 && after.done === before.done && after.shake === before.shake && !after.summary && after.round === before.round; w++) { await sleep(40); after = await page.evaluate(stateFn); }
     if (after.ghost) { await sleep(120); const g2 = await page.evaluate(() => document.querySelectorAll('.drag-ghost').length); if (g2) throw new Error('drag ghost left behind after drop'); }
     if (p.wrongDrop) { stat.wrongDrops++; if (after.shake > before.shake || after.shake > 0) stat.feedbackSeen++; else stat.notes.push('wrong drop gave no visible feedback'); if (after.done > before.done && !after.summary) stat.notes.push('WRONG drop was accepted as a placement'); }
   }
-  throw new Error('solver timeout ' + timeout + 'ms');
+  const dump = await page.evaluate(() => ((document.querySelector('.stage') || document.body).innerText || '').replace(/\s+/g, ' ').slice(0, 160)).catch(() => '?');
+  throw new Error('solver timeout ' + timeout + 'ms; last plan ' + JSON.stringify(lastPlan).slice(0, 200) + '; screen: ' + dump);
 }
 
 /* order game: drag handle / up-down buttons / keyboard. */

@@ -6,13 +6,12 @@ COLOUR and TYPE: white / ink, cobalt #2244d6 dominant, coral for mistakes, teal 
 LAYOUT: one centred column up to 880px, thumb-reachable controls, sticky play bar; grids widen on iPad/laptop.
 */
 :root{color-scheme:light dark;
-  --bg:light-dark(#ffffff,#10131a);--ink:light-dark(#14171c,#eef0f4);--muted:light-dark(#5b6472,#9aa3b2);
-  --card:light-dark(#f3f5fa,#1a1f29);--card2:light-dark(#ffffff,#202634);--line:light-dark(#dde2ec,#2d3443);
-  --brand:light-dark(#2244d6,#7d95ff);--brand-ink:light-dark(#ffffff,#0d1020);--brand-soft:light-dark(#e6ebff,#222b4d);
-  --ok:light-dark(#0b8f68,#34d39a);--ok-soft:light-dark(#dcf5ec,#163a30);
-  --bad:light-dark(#e5484d,#ff6b70);--bad-soft:light-dark(#fde4e4,#45202a);
+  --bg:#ffffff;--ink:#14171c;--muted:#5b6472;--card:#f3f5fa;--card2:#ffffff;--line:#dde2ec;--brand:#2244d6;--brand-ink:#ffffff;--brand-soft:#e6ebff;--ok:#0b8f68;--ok-soft:#dcf5ec;--bad:#e5484d;--bad-soft:#fde4e4;
   --c-C:#8a92a0;--c-O:#ff6b4a;--c-N:#2f9be0;--c-S:#f2c40f;--c-P:#ff9f1c;
   --r:16px}
+/* dark tokens: plain media query (light-dark() needs Safari 17.5+/Chrome 123+; older iPads would lose every colour) */
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#10131a;--ink:#eef0f4;--muted:#9aa3b2;--card:#1a1f29;--card2:#202634;--line:#2d3443;--brand:#7d95ff;--brand-ink:#0d1020;--brand-soft:#222b4d;--ok:#34d39a;--ok-soft:#163a30;--bad:#ff6b70;--bad-soft:#45202a;}}
+:root[data-theme=dark]{--bg:#10131a;--ink:#eef0f4;--muted:#9aa3b2;--card:#1a1f29;--card2:#202634;--line:#2d3443;--brand:#7d95ff;--brand-ink:#0d1020;--brand-soft:#222b4d;--ok:#34d39a;--ok-soft:#163a30;--bad:#ff6b70;--bad-soft:#45202a;}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
@@ -126,9 +125,10 @@ h1,h2,h3{margin:0;line-height:1.15;text-wrap:balance}
 .tgt.done .slot{border-color:transparent}
 .tgt.shake{animation:shake .4s}
 @keyframes shake{0%,100%{transform:none;border-color:var(--bad)}25%{transform:translateX(-6px);border-color:var(--bad)}75%{transform:translateX(6px);border-color:var(--bad)}}
-.tray{position:sticky;bottom:0;margin-top:14px;padding:12px 0 calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);
+.tray{max-height:34vh;overflow-y:auto;position:sticky;bottom:0;margin-top:14px;padding:12px 0 calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);
   display:flex;flex-wrap:wrap;gap:8px;justify-content:center;z-index:4}
 .tray:not(:has(.chip)){display:none}
+.tray:empty{display:none}
 .chip{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;border:2px solid var(--line);background:var(--card2);border-radius:12px;
   min-height:46px;padding:8px 12px;font-weight:500;font-size:15px;box-shadow:0 2px 0 var(--line)}
 .chip.pic{padding:6px;width:calc(50% - 4px);display:grid;place-items:center}
@@ -215,3 +215,14 @@ h1,h2,h3{margin:0;line-height:1.15;text-wrap:balance}
 .plist{margin:0;padding-inline-start:22px;line-height:1.7;text-align:start}
 
 .draft{font-size:11px;font-weight:700;background:#f2c40f;color:#14171c;border-radius:99px;padding:2px 8px;vertical-align:middle;margin-inline-start:6px}
+
+/* review fixes */
+.decks{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+.decks .deck-tab{flex:none}
+.chip.pic{width:calc(33.3% - 6px)}
+@media(min-width:760px){.chip.pic{width:calc(20% - 7px);max-width:150px}}
+#reset,.link{min-height:44px;padding:0 12px}
+.hole{min-height:36px}
+.ord-b{min-width:44px;min-height:44px}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hero{background:#2a3a8a}:root:not([data-theme=light]) .subj-b{background:#2a3a8a}}
+:root[data-theme=dark] .hero,:root[data-theme=dark] .subj-b{background:#2a3a8a}

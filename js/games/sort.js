@@ -18,7 +18,7 @@ MDK.registerType({
   card: (it, d) => `<div class="fname" dir="ltr" lang="en">${MDK.fmt(it.text)}</div><div class="vals">${MDK.esc((d.groups || {})[it.group] || it.group)}</div>`,
   browse: (d, stat) => Object.entries(d.groups || {}).map(([k, label]) => {
     const its = d.items.filter(x => x.group === k);
-    return its.length ? `<section class="sb-sec"><h3 class="cat-h">${MDK.esc(label)}</h3><ul class="sb-list" dir="ltr" lang="en">${its.map(it =>
+    return its.length ? `<section class="sb-sec"><h3 class="cat-h">${MDK.fmt(label)}</h3><ul class="sb-list" dir="ltr" lang="en">${its.map(it =>
       `<li><span>${MDK.fmt(it.text)}</span><small class="muted" dir="rtl">${stat(it)}</small></li>`).join('')}</ul></section>` : '';
   }).join('')
 });
@@ -39,7 +39,7 @@ MDK.registerGame({
       const set = rounds[r], missed = new Set(); let left = set.length; sel = null;
       stage.innerHTML = `<div class="sort fade"><p class="ask">גררי כל פריט לקבוצה שלו (או הקישי על פריט ואז על הקבוצה)</p>
         <div class="sort-board">${keys.map(k => `<div class="bk" data-g="${esc(k)}" role="button" tabindex="0" aria-label="${esc(deck.groups[k])}">
-          <div class="bk-h">${esc(deck.groups[k])}</div><div class="bk-body"></div></div>`).join('')}</div>
+          <div class="bk-h">${fmt(deck.groups[k])}</div><div class="bk-body"></div></div>`).join('')}</div>
         <div class="tray sort-tray">${MDK.shuffle(set).map(it => `<button class="chip schip" data-id="${esc(it.id)}" dir="ltr" lang="en">${fmt(it.text)}</button>`).join('')}</div></div>`;
 
       const bks = [...stage.querySelectorAll('.bk')];

@@ -3,29 +3,40 @@
 A study web app for practicing biochemistry for the medical exam. Hebrew UI, English terms, same as the exam.
 Works on phone, iPad and laptop. No build step, no server: plain HTML/CSS/JS. Published at - https://abrahamziv.github.io/MD.K/
 
-## Games
-| Game | What it does |
-|---|---|
-| Multiple choice (`js/games/mcq.js`) | Structure → name, name → structure, or mixed. Look-alike distractors. |
-| Drag & drop (`js/games/dragdrop.js`) | Match names to structures (or reverse). Touch drag, mouse drag, or tap-then-tap. |
+## Status
+Covers the 2027-2028 Biochemistry syllabus (Lehninger, 8th ed.): all 18 chapters have decks (172 decks, ~1,650 items).
+Molecular Biology, Cell Biology and Physiology show their syllabus chapters with "coming soon".
+**Every chapter deck is a draft** (`draft: true`, shown as a yellow "טיוטה" badge) until a person has checked it against the book.
+Content rules, deck types and the game contract are in `docs/FORMATS.md`.
 
-Shared features: colour hints (off by default), topic filter, round length, "review mistakes",
-weighted practice (missed cards come back more often), progress saved in the browser (localStorage).
+## Games
+| Game | Deck type | What it does |
+|---|---|---|
+| Multiple choice (`mcq`) / Drag & drop (`dnd`) | structure | Structure ↔ name, look-alike distractors; own drawings (`s` atoms/bonds or `img`) |
+| Table questions (`tmcq`) / Fill the table (`tfill`) | table | Any column → any column; blanks in the book's table layout |
+| Match pairs (`pmatch`) / Questions (`pmcq`) | pairs | Term ↔ definition, drag & drop or 4 options |
+| Put in order (`order`) | order | Arrange pathway/cascade steps (drag, ▲▼ buttons or arrow keys) |
+| Sort into groups (`sort`) | sort | Drag each item into its category bucket |
+| Label the diagram (`dlabel`) | diagram | Drag labels into the holes of a pathway/cycle diagram |
+
+All drag games work with mouse, touch and tap-then-tap (keyboard where noted). No flashcards by design.
+Shared features: topic filter, round length, "review mistakes", weighted practice (missed items come back more often),
+progress saved in the browser (localStorage), light + dark.
 
 ## Project layout
 ```
-index.html                      entry point; lists all script files
-css/style.css                   all styling (light + dark)
-js/syllabus.js                  the 4 exam subjects + their chapters, copied from the syllabus PDF
-js/core.js                      registries, progress, sampling, distractors
+index.html                      entry point; every script/style carries ?v=<hash> (npm run stamp)
+css/style.css, css/g-*.css      styling (shared + one file per game family)
+js/syllabus.js                  the 4 exam subjects + chapters, copied from the syllabus PDF
+js/core.js, js/types.js         registries, progress, sampling, deck-type registry
 js/render.js                    structure data -> SVG
-js/app.js                       screens: landing (subjects), home, play, summary, browse
-js/decks/functional-groups.js   deck 1 (24 functional groups, after Lehninger Fig. 1-16)
-js/games/mcq.js                 game: multiple choice
-js/games/dragdrop.js            game: drag & drop
-js/games/tablemcq.js            game: table questions (table decks)
-js/games/tablefill.js           game: fill the table (table decks)
-js/decks/enzyme-tables.js       decks: Lehninger tables 6-1, 6-2, 6-3
+js/app.js                       screens: subjects -> chapters -> chapter -> deck setup -> play / summary / browse
+js/games/*.js                   one file per game family (mcq, dragdrop, tablemcq, tablefill, pairs, order, sort, diagram)
+js/decks/chNN.js                decks of Lehninger chapter NN (+ functional-groups.js, enzyme-tables.js: user-supplied decks)
+docs/FORMATS.md                 content rules + data formats + game contract
+tests/*.test.js                 unit + data validation (npm test)
+tests/ui/                       real-browser crawl: every deck x game, phone / iPad / desktop (npm run test:ui)
+tools/                          stamp.js (cache busting), split-pdf.sh
 ```
 
 ## Table decks (memorise-from-the-book tables)
@@ -70,7 +81,8 @@ Open `index.html` in a browser. That's it.
 
 ## Tests
 ```
-npm test
+npm test          # unit + deck data validation + cache-bust stamps
+npm run test:ui   # Playwright crawl (needs playwright + chromium); add -- --quick for a ~4 min sample
 ```
 Uses Node's built-in test runner (Node 20+), no dependencies. `tests/decks.test.js` validates every registered deck
 automatically (unique ids, valid `confuse`/bond/hint references, every structure renders), so a new deck is checked

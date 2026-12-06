@@ -12,6 +12,6 @@ MDK.registerType({
   id: 'table',
   card: (it, d) => `<div class="fname" dir="ltr" lang="en">${MDK.fmt(MDK.cellList(it, d.cols[0].id).join(', '))}</div>
     <div class="vals" dir="ltr" lang="en">${d.cols.slice(1).map(c => MDK.fmt(MDK.cellList(it, c.id).join(', '))).join('<br>')}</div>`,
-  browse: (d, stat) => `<div class="twrap"><table class="tbl" dir="ltr" lang="en"><thead><tr>${d.cols.map(c => `<th>${MDK.esc(c.label)}</th>`).join('')}<th></th></tr></thead><tbody>${d.items.map(it =>
+  browse: (d, stat) => `<div class="twrap"><table class="tbl" dir="ltr" lang="en"><thead><tr>${d.cols.map(c => `<th>${MDK.fmt(c.label)}</th>`).join('')}<th></th></tr></thead><tbody>${d.items.map(it =>
     `<tr>${d.cols.map(c => `<td>${MDK.fmt(MDK.cellList(it, c.id).join(', '))}</td>`).join('')}<td class="muted" dir="rtl">${stat(it)}</td></tr>`).join('')}</tbody></table></div>`
 });
