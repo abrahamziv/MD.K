@@ -81,7 +81,8 @@ MDK.registerGame({
       };
       stage.querySelectorAll('.schip').forEach(chip => {
         chip.addEventListener('pointerdown', e => {
-          if (chip.disabled || e.button > 0 || drag) return;
+          if (chip.disabled || e.button > 0) return;
+          if (drag) { cancelAnimationFrame(drag.raf); if (drag.ghost) drag.ghost.remove(); drag.chip.classList.remove('lifted'); }
           drag = { chip, id: e.pointerId, x0: e.clientX, y0: e.clientY, ghost: null };
           try { chip.setPointerCapture(e.pointerId); } catch (_) {}
         });

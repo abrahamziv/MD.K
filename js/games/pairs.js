@@ -125,8 +125,10 @@
           drag.raf = requestAnimationFrame(autoScroll);
         };
         stage.querySelectorAll('.pm-chip').forEach(chip => {
+          chip.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && !chip.disabled) { e.preventDefault(); select(chip); } });
           chip.addEventListener('pointerdown', e => {
             if (chip.disabled || e.button > 0) return;
+            if (drag) { cancelAnimationFrame(drag.raf); if (drag.ghost) drag.ghost.remove(); drag.chip.classList.remove('lifted'); }
             drag = { chip, x0: e.clientX, y0: e.clientY, ghost: null };
             try { chip.setPointerCapture(e.pointerId); } catch (_) {}
           });

@@ -6,7 +6,7 @@
   if (!MDK.decks[S.deck]) S.deck = Object.keys(MDK.decks)[0];
   const save = () => MDK.store.set('settings', S);
   const deck = () => MDK.decks[S.deck];
-  let running = null;
+  let running = null, lastPool = null;   // lastPool: what 'another round' replays (not just the missed set)
 
   const setHints = v => { S.hints = v; save(); document.body.classList.toggle('hints-on', v);
     document.querySelectorAll('.hint-tg').forEach(b => b.setAttribute('aria-pressed', v)); };
@@ -99,8 +99,11 @@
     const d = deck(), items = d.items, isT = d.type === 'table', gl = MDK.gamesFor(d), sid = d.subject, ch = d.chapter;
     if (!gl.some(g => g.id === S.game)) { S.game = gl[0].id; save(); }
     document.body.classList.toggle('hints-on', S.hints && d.type === 'structure');
+    S.cats = S.cats.filter(k => k in d.cats);                       // stale topic keys would leave an empty pool nobody can clear
     const mast = items.filter(x => P.mastered(d.id, x.id)).length;
-    const weakN = items.filter(x => P.weak(d.id, x.id)).length, sample = items[Math.random() * items.length | 0];
+    const weakN = items.filter(x => P.weak(d.id, x.id)).length;
+    if (!weakN && S.weak) { S.weak = false; save(); }                // 'review only' can't stay on with nothing to review
+    const sample = items[Math.random() * items.length | 0];
     const sibs = decksOf(sid, ch), hasDirSeg = d.type === 'structure';
     app.innerHTML = `
     <header class="hero">
@@ -153,7 +156,7 @@
       const items = pool();
       const min = MDK.types[d.type].min;
       if (items.length < min) { const w = app.querySelector('#warn'); w.hidden = false; w.textContent = min > 1 ? `צריך לפחות ${min} כרטיסים. בחרי עוד נושאים.` : 'אין כרטיסים לתרגול.'; return; }
-      play(items);
+      lastPool = items; play(items);
     };
   }
 
@@ -193,7 +196,7 @@
         <button class="btn ghost" id="menu">לתפריט</button>
       </div></main>`;
     window.scrollTo(0, 0);
-    app.querySelector('#again').onclick = () => play(items);
+    app.querySelector('#again').onclick = () => play(lastPool || items);
     app.querySelector('#menu').onclick = home;
     const am = app.querySelector('#again-missed');
     if (am) am.onclick = () => { const need = MDK.types[deck().type].min; play(missed.length >= need ? missed : [...missed, ...deck().items.filter(x => !missed.includes(x)).slice(0, need - missed.length)]); };

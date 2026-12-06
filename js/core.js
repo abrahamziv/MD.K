@@ -12,8 +12,9 @@ window.MDK = (function () {
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   /* Progress per deck/item: c = correct, w = wrong, s = current streak, t = last seen */
+  let progressCache = null;   // parsed once; localStorage is only written on change (parsing 60 KB per item lookup was very slow)
   const progress = {
-    all() { return store.get('progress', {}); },
+    all() { return progressCache || (progressCache = store.get('progress', {})); },
     item(deck, id) { return ((this.all()[deck] || {})[id]) || { c: 0, w: 0, s: 0 }; },
     record(deck, id, ok) {
       const a = this.all(); a[deck] = a[deck] || {};

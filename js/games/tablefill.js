@@ -69,8 +69,10 @@ MDK.registerGame({
         drag.raf = requestAnimationFrame(autoScroll);
       };
       stage.querySelectorAll('.tchip').forEach(chip => {
+        chip.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && !chip.disabled) { e.preventDefault(); select(chip); } });
         chip.addEventListener('pointerdown', e => {
           if (chip.disabled || e.button > 0) return;
+          if (drag) { cancelAnimationFrame(drag.raf); if (drag.ghost) drag.ghost.remove(); drag.chip.classList.remove('lifted'); }
           drag = { chip, x0: e.clientX, y0: e.clientY, ghost: null };
           try { chip.setPointerCapture(e.pointerId); } catch (_) {}
         });
@@ -103,6 +105,6 @@ MDK.registerGame({
       });
     }
     round();
-    return { stop() { clearTimeout(timer); if (drag && drag.ghost) drag.ghost.remove(); } };
+    return { stop() { clearTimeout(timer); if (drag) { cancelAnimationFrame(drag.raf); drag = null; } document.querySelectorAll('.drag-ghost').forEach(g => g.remove()); } };
   }
 });

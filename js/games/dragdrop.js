@@ -28,8 +28,8 @@ MDK.registerGame({
       const set = rounds[r], dir = ctx.dir === 'mix' ? (r % 2 ? 'n2s' : 's2n') : ctx.dir;
       const wrong = new Set(); let left = set.length; sel = null;
       const tg = MDK.shuffle(set).map(it => dir === 's2n'
-        ? `<div class="tgt${wide(it)}" data-id="${esc(it.id)}"><div class="tgt-main">${MDK.render(it)}</div><div class="slot"></div></div>`
-        : `<div class="tgt" data-id="${esc(it.id)}"><div class="tgt-main name" dir="ltr" lang="en">${esc(it.name)}</div><div class="slot pic"></div></div>`).join('');
+        ? `<div class="tgt${wide(it)}" tabindex="0" role="button" data-id="${esc(it.id)}"><div class="tgt-main">${MDK.render(it)}</div><div class="slot"></div></div>`
+        : `<div class="tgt" tabindex="0" role="button" data-id="${esc(it.id)}"><div class="tgt-main name" dir="ltr" lang="en">${esc(it.name)}</div><div class="slot pic"></div></div>`).join('');
       const chips = MDK.shuffle(set).map(it => dir === 's2n'
         ? `<button class="chip" data-id="${esc(it.id)}" dir="ltr" lang="en">${esc(it.name)}</button>`
         : `<button class="chip pic" data-id="${esc(it.id)}" aria-label="מבנה">${MDK.render(it)}</button>`).join('');
@@ -57,8 +57,10 @@ MDK.registerGame({
       }
 
       stage.querySelectorAll('.chip').forEach(chip => {
+        chip.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && !chip.disabled) { e.preventDefault(); select(chip); } });
         chip.addEventListener('pointerdown', e => {
           if (chip.disabled || e.button > 0) return;
+          if (drag) { cancelAnimationFrame(drag.raf); if (drag.ghost) drag.ghost.remove(); drag.chip.classList.remove('lifted'); }
           drag = { chip, x0: e.clientX, y0: e.clientY, ghost: null };
           try { chip.setPointerCapture(e.pointerId); } catch (_) {}
         });
@@ -89,10 +91,14 @@ MDK.registerGame({
         chip.addEventListener('pointerup', e => end(e, false));
         chip.addEventListener('pointercancel', e => end(e, true));
       });
-      targets.forEach(t => t.addEventListener('click', () => { if (sel && !t.classList.contains('done')) tryMatch(sel, t); }));
+      targets.forEach(t => {
+        const go = () => { if (sel && !t.classList.contains('done')) tryMatch(sel, t); };
+        t.addEventListener('click', go);
+        t.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+      });
     }
 
     round();
-    return { stop() { clearTimeout(timer); document.querySelectorAll('.drag-ghost').forEach(g => g.remove()); } };
+    return { stop() { clearTimeout(timer); if (drag) { cancelAnimationFrame(drag.raf); drag = null; } document.querySelectorAll('.drag-ghost').forEach(g => g.remove()); } };
   }
 });
