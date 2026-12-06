@@ -3,11 +3,11 @@
 (function () {
   const CW = 150, CH = 70;                       // one grid cell in px
   const FS = 14, LH = 1.2, EFS = 12;             // node font size / line height / edge label font size
-  const MAXW = { box: 124, oval: 96, plain: 124 };
+  const MAXW = { box: 112, oval: 90, plain: 112 };
 
   /* ---------- text measuring and wrapping (estimate, no DOM) ---------- */
   const NARROW = 'iljtf.,:;\'|!I1 ()-/', WIDE = 'mwMW@%';
-  const charW = c => NARROW.includes(c) ? .32 : WIDE.includes(c) ? .86 : /[A-Z]/.test(c) ? .66 : /[0-9]/.test(c) ? .56 : .54;
+  const charW = c => NARROW.includes(c) ? .34 : WIDE.includes(c) ? .94 : /[A-Z]/.test(c) ? .72 : /[0-9]/.test(c) ? .6 : .59;
   const strW = (s, fs) => { let w = 0; for (const c of s) w += charW(c); return w * fs; };
 
   /* "Ca^2+^ H_2_O" -> words, each a list of runs {t, m}: m = 0 normal, 1 superscript, -1 subscript */
@@ -44,9 +44,9 @@
     const kind = node.kind === 'oval' || node.kind === 'plain' ? node.kind : 'box';
     const w = wrap(node.text, MAXW[kind]);
     let hw, hh;
-    if (kind === 'oval') { hw = 69; hh = Math.max(24, w.height / 2 + 12); }
+    if (kind === 'oval') { hw = 64; hh = Math.max(24, w.height / 2 + 12); }
     else if (kind === 'plain') { hw = Math.max(w.width / 2 + 6, 20); hh = w.height / 2 + 5; }
-    else { hw = 68; hh = Math.max(22, w.height / 2 + 9); }
+    else { hw = 62; hh = Math.max(22, w.height / 2 + 9); }
     return { id: node.id, kind, cx: (node.x + .5) * CW, cy: (node.y + .5) * CH, hw, hh, w };
   }
 
@@ -116,10 +116,13 @@
         const s = edgeSegment(a, b, has.has(e[1] + '>' + e[0]) ? 7 : 0);
         edges += `<line class="dg-edge" x1="${f1(s.x1)}" y1="${f1(s.y1)}" x2="${f1(s.x2)}" y2="${f1(s.y2)}" marker-end="url(#${id})"/>`;
         if (e[2]) {
-          const len = Math.hypot(s.x2 - s.x1, s.y2 - s.y1), w = wrap(e[2], Math.max(60, Math.min(150, len - 14)), EFS, 10);
-          let mx = (s.x1 + s.x2) / 2, my = (s.y1 + s.y2) / 2; const pw = w.width + 12, ph = w.height + 6;
-          if (len < (Math.abs(s.x2 - s.x1) > Math.abs(s.y2 - s.y1) ? pw : ph) + 18) {   // arrow too short: label beside it, not over it
-            if (Math.abs(s.x2 - s.x1) > Math.abs(s.y2 - s.y1)) my -= ph / 2 + 5; else mx += pw / 2 + 5;
+          const len = Math.hypot(s.x2 - s.x1, s.y2 - s.y1), horiz = Math.abs(s.x2 - s.x1) >= Math.abs(s.y2 - s.y1);
+          const one = wrap(e[2], 170, EFS, 10), short = len < one.width + 30;
+          const w = short ? one : wrap(e[2], Math.max(60, Math.min(150, len - 18)), EFS, 10);
+          let mx = (s.x1 + s.x2) / 2, my = (s.y1 + s.y2) / 2; const pw = w.width + 14, ph = w.height + 6;
+          if (short) {                       // arrow too short for its label: put the label beside it, clear of the nodes
+            if (horiz) my = Math.min(a.cy - a.hh, b.cy - b.hh) - ph / 2 - 3;
+            else mx = Math.max(a.cx + a.hw, b.cx + b.hw) + pw / 2 + 4;
           }
           labels += `<g class="dg-lbl"><rect x="${f1(mx - pw / 2)}" y="${f1(my - ph / 2)}" width="${f1(pw)}" height="${f1(ph)}" rx="${f1(Math.min(9, ph / 2))}"/>${textEl(w, mx, my, 'dg-lt')}</g>`;
         }

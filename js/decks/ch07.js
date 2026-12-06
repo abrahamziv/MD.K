@@ -204,16 +204,16 @@
     id: 'ch07-table-7-2', subject: 'biochem', chapter: 7, type: 'table',
     title: 'פוליסכרידים (טבלה 7-2)', subtitle: 'יחידה חוזרת, גודל ותפקיד',
     source: SRC + ', Table 7-2', pages: '965-967', draft: true,
-    cols: [{ id: 'poly', label: 'Polymer' }, { id: 'type', label: 'Type' }, { id: 'unit', label: 'Repeating unit' }, { id: 'size', label: 'Size (monosaccharide units)' }, { id: 'role', label: 'Roles/significance' }],
+    cols: [{ id: 'poly', label: 'Polymer' }, { id: 'unit', label: 'Repeating unit' }, { id: 'size', label: 'Size (monosaccharide units)' }, { id: 'role', label: 'Roles/significance' }],
     items: [
-      { id: 'amylose', cells: { poly: 'Amylose', type: 'Homo-', unit: '(α1→4)Glc, linear', size: '50–5,000', role: 'Energy storage: in plants' } },
-      { id: 'amylopectin', cells: { poly: 'Amylopectin', type: 'Homo-', unit: '(α1→4)Glc, with (α1→6)Glc branches every 24–30 residues', size: 'Up to 10^6^', role: 'Energy storage: in plants' } },
-      { id: 'glycogen', cells: { poly: 'Glycogen', type: 'Homo-', unit: '(α1→4)Glc, with (α1→6)Glc branches every 8–12 residues', size: 'Up to 50,000', role: 'Energy storage: in bacteria and animal cells' } },
-      { id: 'cellulose', cells: { poly: 'Cellulose', type: 'Homo-', unit: '(β1→4)Glc', size: 'Up to 15,000', role: 'Structural: in plants, gives rigidity and strength to cell walls' } },
-      { id: 'chitin', cells: { poly: 'Chitin', type: 'Homo-', unit: '(β1→4)GlcNAc', size: 'Very large', role: 'Structural: in insects, spiders, crustaceans, gives rigidity and strength to exoskeletons' } },
-      { id: 'dextran', cells: { poly: 'Dextran', type: 'Homo-', unit: '(α1→6)Glc, with (α1→3) branches', size: 'Wide range', role: 'Structural: in bacteria, extracellular adhesive' } },
-      { id: 'peptidoglycan', cells: { poly: 'Peptidoglycan', type: 'Hetero-; peptides attached', unit: 'Mur2Ac(β1→4)GlcNAc', size: 'Very large', role: 'Structural: in bacteria, gives rigidity and strength to cell envelope' } },
-      { id: 'hyaluronan', cells: { poly: 'Hyaluronan', type: 'Hetero-; acidic', unit: 'GlcA(β1→3)GlcNAc', size: 'Up to 100,000', role: 'Structural: in vertebrates, extracellular matrix of skin and connective tissue; viscosity and lubrication in joints' } }
+      { id: 'amylose', cells: { poly: 'Amylose', unit: '(α1→4)Glc, linear', size: '50–5,000', role: 'Energy storage: in plants' } },
+      { id: 'amylopectin', cells: { poly: 'Amylopectin', unit: '(α1→4)Glc, with (α1→6)Glc branches every 24–30 residues', size: 'Up to 10^6^', role: 'Energy storage: in plants' } },
+      { id: 'glycogen', cells: { poly: 'Glycogen', unit: '(α1→4)Glc, with (α1→6)Glc branches every 8–12 residues', size: 'Up to 50,000', role: 'Energy storage: in bacteria and animal cells' } },
+      { id: 'cellulose', cells: { poly: 'Cellulose', unit: '(β1→4)Glc', size: 'Up to 15,000', role: 'Structural: in plants, gives rigidity and strength to cell walls' } },
+      { id: 'chitin', cells: { poly: 'Chitin', unit: '(β1→4)GlcNAc', size: 'Very large', role: 'Structural: in insects, spiders, crustaceans, gives rigidity and strength to exoskeletons' } },
+      { id: 'dextran', cells: { poly: 'Dextran', unit: '(α1→6)Glc, with (α1→3) branches', size: 'Wide range', role: 'Structural: in bacteria, extracellular adhesive' } },
+      { id: 'peptidoglycan', cells: { poly: 'Peptidoglycan', unit: 'Mur2Ac(β1→4)GlcNAc', size: 'Very large', role: 'Structural: in bacteria, gives rigidity and strength to cell envelope' } },
+      { id: 'hyaluronan', cells: { poly: 'Hyaluronan', unit: 'GlcA(β1→3)GlcNAc', size: 'Up to 100,000', role: 'Structural: in vertebrates, extracellular matrix of skin and connective tissue; viscosity and lubrication in joints' } }
     ]
   });
 

@@ -39,7 +39,7 @@ test('pickHidden is random enough', () => {
 });
 
 test('wrap: lines stay within width, words kept whole, long words shrink the font', () => {
-  const w = L.wrap('Glucose 6-phosphate dehydrogenase', 124);
+  const w = L.wrap("Glucose 6-phosphate dehydrogenase", 124);
   assert.ok(w.lines.length >= 2);
   assert.ok(w.width <= 124 + 0.01);
   assert.equal(w.plain.join(' '), 'Glucose 6-phosphate dehydrogenase');
