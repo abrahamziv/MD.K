@@ -117,7 +117,10 @@
         edges += `<line class="dg-edge" x1="${f1(s.x1)}" y1="${f1(s.y1)}" x2="${f1(s.x2)}" y2="${f1(s.y2)}" marker-end="url(#${id})"/>`;
         if (e[2]) {
           const len = Math.hypot(s.x2 - s.x1, s.y2 - s.y1), w = wrap(e[2], Math.max(60, Math.min(150, len - 14)), EFS, 10);
-          const mx = (s.x1 + s.x2) / 2, my = (s.y1 + s.y2) / 2, pw = w.width + 12, ph = w.height + 6;
+          let mx = (s.x1 + s.x2) / 2, my = (s.y1 + s.y2) / 2; const pw = w.width + 12, ph = w.height + 6;
+          if (len < (Math.abs(s.x2 - s.x1) > Math.abs(s.y2 - s.y1) ? pw : ph) + 18) {   // arrow too short: label beside it, not over it
+            if (Math.abs(s.x2 - s.x1) > Math.abs(s.y2 - s.y1)) my -= ph / 2 + 5; else mx += pw / 2 + 5;
+          }
           labels += `<g class="dg-lbl"><rect x="${f1(mx - pw / 2)}" y="${f1(my - ph / 2)}" width="${f1(pw)}" height="${f1(ph)}" rx="${f1(Math.min(9, ph / 2))}"/>${textEl(w, mx, my, 'dg-lt')}</g>`;
         }
       }

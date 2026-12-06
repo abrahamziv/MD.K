@@ -43,7 +43,7 @@ MDK.registerDeck({
     { id: 'vldl-ldl', title: 'Conversion of VLDL to LDL (loss of triacylglycerol)',
       steps: ['VLDL', 'VLDL remnant (IDL)', 'LDL'] },
     { id: 'ldl-uptake', title: 'Uptake of LDL by receptor-mediated endocytosis',
-      steps: ['LDL (apoB-100) binds the LDL receptor', 'Endocytosis carries LDL and receptor into an endosome', 'Receptor-containing membrane buds off and returns to the cell surface', 'The endosome fuses with a lysosome', 'Cholesteryl esters are hydrolyzed; cholesterol and fatty acids enter the cytosol'] }
+      steps: ['LDL (apoB-100) binds the LDL receptor', 'Endocytosis carries LDL and receptor into an endosome', 'Receptor-containing membrane buds off and returns to the cell surface', 'The endosome fuses with a lysosome', 'Cholesteryl esters are hydrolyzed; cholesterol enters the cytosol'] }
   ]
 });
 
@@ -147,18 +147,18 @@ MDK.registerDeck({
   title: 'ויסות סינתזת חומצות שומן וכולסטרול', subtitle: 'גורם, מטרה והשפעה',
   source: 'Lehninger 8th ed., §21.1 (Fig. 21-11) and §21.4 (Fig. 21-43, Box 21-2)',
   pages: '2673-2677, 2755-2757, 2761-2762', draft: true,
-  cols: [{ id: 'reg', label: 'Regulator' }, { id: 'tgt', label: 'Target' }, { id: 'eff', label: 'Effect' }],
+  cols: [{ id: 'reg', label: 'Regulator and target' }, { id: 'eff', label: 'Effect' }],
   items: [
-    { id: 'citrate', cells: { reg: 'Citrate', tgt: 'Acetyl-CoA carboxylase', eff: 'Allosteric activator (increases V_max_)' } },
-    { id: 'palmitoyl', cells: { reg: 'Palmitoyl-CoA', tgt: 'Acetyl-CoA carboxylase', eff: 'Feedback inhibitor' } },
-    { id: 'glucagon-acc', cells: { reg: ['Glucagon', 'Epinephrine'], tgt: 'Acetyl-CoA carboxylase', eff: 'Trigger phosphorylation, which inactivates the enzyme' } },
-    { id: 'amp-acc', cells: { reg: 'High [AMP] (AMPK)', tgt: 'Acetyl-CoA carboxylase', eff: 'Phosphorylation, which inactivates the enzyme' } },
-    { id: 'malonyl', cells: { reg: 'Malonyl-CoA', tgt: 'Carnitine acyltransferase I', eff: 'Inhibits it, shutting down β oxidation' } },
-    { id: 'insulin-hmg', cells: { reg: 'Insulin', tgt: 'HMG-CoA reductase', eff: 'Promotes dephosphorylation (activation)' } },
-    { id: 'glucagon-hmg', cells: { reg: 'Glucagon', tgt: 'HMG-CoA reductase', eff: 'Stimulates phosphorylation (inactivation)' } },
-    { id: 'ampk-hmg', cells: { reg: 'AMPK (high AMP, low ATP)', tgt: 'HMG-CoA reductase', eff: 'Phosphorylates and inactivates it' } },
-    { id: 'oxysterol', cells: { reg: 'Oxysterols', tgt: 'HMG-CoA reductase', eff: 'Stimulate its proteolysis' } },
-    { id: 'statins', cells: { reg: 'Statins', tgt: 'HMG-CoA reductase', eff: 'Competitive inhibitors (resemble mevalonate)' } }
+    { id: 'citrate', cells: { reg: 'Citrate on Acetyl-CoA carboxylase', eff: 'Allosteric activator (increases V_max_)' } },
+    { id: 'palmitoyl', cells: { reg: 'Palmitoyl-CoA on Acetyl-CoA carboxylase', eff: 'Feedback inhibitor' } },
+    { id: 'glucagon-acc', cells: { reg: 'Glucagon / epinephrine on Acetyl-CoA carboxylase', eff: 'Trigger phosphorylation, which inactivates the enzyme' } },
+    { id: 'amp-acc', cells: { reg: 'High [AMP] (AMPK) on Acetyl-CoA carboxylase', eff: 'Phosphorylation, which inactivates the enzyme' } },
+    { id: 'malonyl', cells: { reg: 'Malonyl-CoA on Carnitine acyltransferase I', eff: 'Inhibits it, shutting down β oxidation' } },
+    { id: 'insulin-hmg', cells: { reg: 'Insulin on HMG-CoA reductase', eff: 'Promotes dephosphorylation (activation)' } },
+    { id: 'glucagon-hmg', cells: { reg: 'Glucagon on HMG-CoA reductase', eff: 'Stimulates phosphorylation (inactivation)' } },
+    { id: 'ampk-hmg', cells: { reg: 'AMPK (high AMP, low ATP) on HMG-CoA reductase', eff: 'Phosphorylates and inactivates it' } },
+    { id: 'oxysterol', cells: { reg: 'Oxysterols on HMG-CoA reductase', eff: 'Stimulate its proteolysis' } },
+    { id: 'statins', cells: { reg: 'Statins on HMG-CoA reductase', eff: 'Competitive inhibitors (resemble mevalonate)' } }
   ]
 });
 

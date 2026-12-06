@@ -88,15 +88,17 @@
   });
 
   reg({
-    id: 'ch06-inhibitor-table', type: 'table',
+    id: 'ch06-inhibitor-table', type: 'pairs',
     title: 'טבלה 6-9: השפעת מעכבים הפיכים', subtitle: 'V_max_ ו-K_m_ לכאורה',
     source: SRC + 'Table 6-9', pages: '812-813',
-    cols: [{ id: 't', label: 'Inhibitor type' }, { id: 'v', label: 'Apparent Vmax' }, { id: 'k', label: 'Apparent Km' }],
+    labels: { a: 'Inhibitor type, apparent parameter', b: 'Value' },
     items: [
-      { id: 'none', cells: { t: 'None', v: 'V_max_', k: 'K_m_' } },
-      { id: 'comp', cells: { t: 'Competitive', v: 'V_max_', k: 'αK_m_' } },
-      { id: 'unc', cells: { t: 'Uncompetitive', v: 'V_max_/α′', k: 'K_m_/α′' } },
-      { id: 'mix', cells: { t: 'Mixed', v: 'V_max_/α′', k: 'αK_m_/α′' } }
+      { id: 'cv', a: 'Competitive: apparent V_max_', b: 'V_max_' },
+      { id: 'ck', a: 'Competitive: apparent K_m_', b: 'αK_m_' },
+      { id: 'uv', a: 'Uncompetitive: apparent V_max_', b: 'V_max_/α′' },
+      { id: 'uk', a: 'Uncompetitive: apparent K_m_', b: 'K_m_/α′' },
+      { id: 'mv', a: 'Mixed: apparent V_max_', b: 'V_max_/α′' },
+      { id: 'mk', a: 'Mixed: apparent K_m_', b: 'αK_m_/α′' }
     ]
   });
 
@@ -301,12 +303,12 @@
       { id: 'chymo', title: 'Chymotrypsin: hydrolysis of a peptide bond',
         note: 'Mechanism Figure 6-27',
         steps: [
-          'Substrate binds; side chain enters the hydrophobic pocket',
-          'Ser 195 attacks the peptide carbonyl; tetrahedral intermediate in the oxyanion hole',
-          'Intermediate collapses; peptide bond breaks and product 1 leaves (acyl-enzyme)',
-          'Water enters; His 57 acts as general base to give hydroxide',
-          'Hydroxide attacks the ester linkage; second tetrahedral intermediate',
-          'Intermediate collapses; carboxylate product formed, Ser 195 displaced',
+          'Substrate binds; side chain enters hydrophobic pocket',
+          'Ser 195 attacks C=O; tetrahedral intermediate (oxyanion hole)',
+          'Peptide bond breaks; product 1 leaves; acyl-enzyme formed',
+          'Water enters; His 57 (general base) gives hydroxide',
+          'Hydroxide attacks ester linkage; 2nd tetrahedral intermediate',
+          'Collapse: carboxylate product formed, Ser 195 displaced',
           'Second product dissociates; free enzyme regenerated'
         ] },
       { id: 'coag', title: 'Extrinsic pathway of blood coagulation',
@@ -316,7 +318,7 @@
           'TF forms a complex with factor VIIa',
           'TF-VIIa cleaves factor X to Xa',
           'Xa (with Va) cleaves prothrombin to thrombin',
-          'Thrombin removes peptides from fibrinogen to give fibrin',
+          'Thrombin cleaves fibrinogen to fibrin',
           'Fibrin polymerizes into a soft clot',
           'Factor XIIIa cross-links fibrin: hard clot'
         ] },
@@ -376,7 +378,7 @@
       { id: 'lb-unc', name: 'Uncompetitive — Lineweaver–Burk', cat: 'LB', confuse: ['lb-comp', 'lb-mix'],
         img: LB(lb([ctl, { m: 1, b: 1.6 }, { m: 1, b: 2.2 }])) },
       { id: 'lb-mix', name: 'Mixed — Lineweaver–Burk', cat: 'LB', confuse: ['lb-comp', 'lb-unc'],
-        img: LB(lb([ctl, { m: 1.6, b: 1.48 }, { m: 2.2, b: 1.96 }])) },
+        img: LB(lb([ctl, { m: 1.8, b: 1.4 }, { m: 2.6, b: 1.8 }])) },
       { id: 'mm-comp', name: 'Competitive — V₀ vs [S]', cat: 'MM', confuse: ['mm-unc', 'mm-mix'],
         img: MM(mm([{ v: 1, k: 10, ctl: true }, { v: 1, k: 30 }])) },
       { id: 'mm-unc', name: 'Uncompetitive — V₀ vs [S]', cat: 'MM', confuse: ['mm-comp', 'mm-mix'],

@@ -153,7 +153,7 @@ MDK.registerDeck({
         { id: 'll', x: 2, y: 0, text: 'Lactate (liver)' },
         { id: 'lg', x: 2, y: 1, text: 'Glucose (liver)' }
       ],
-      edges: [['mg', 'ml', 'Anaerobic glycolysis'], ['ml', 'll', 'Carried in the blood'], ['ll', 'lg', 'Gluconeogenesis'], ['lg', 'mg', 'Blood glucose to glycogen']],
+      edges: [['mg', 'ml', 'Anaerobic glycolysis'], ['ml', 'll', 'Carried in the blood'], ['ll', 'lg', 'Gluconeogenesis'], ['lg', 'mg', 'Glucose to glycogen']],
       blanks: ['ml', 'll', 'lg'] }
   ]
 });
@@ -174,7 +174,7 @@ MDK.registerDeck({
         { id: 'oaac', x: 3, y: 0, text: 'Oxaloacetate (cytosol)' },
         { id: 'pep', x: 4, y: 0, text: 'Phosphoenolpyruvate' }
       ],
-      edges: [['pyr', 'oaam', 'Pyruvate carboxylase'], ['oaam', 'mal', 'Malate dehydrogenase'], ['mal', 'oaac', 'Malate exported, NAD^+^ used'], ['oaac', 'pep', 'PEP carboxykinase (GTP)']],
+      edges: [['pyr', 'oaam', 'Pyruvate carboxylase'], ['oaam', 'mal', 'Malate dehydrogenase'], ['mal', 'oaac', 'Cytosolic NAD^+^ used'], ['oaac', 'pep', 'PEP carboxykinase (GTP)']],
       blanks: ['oaam', 'mal', 'oaac', 'pep'] },
     { id: 'bypass1-enz', title: 'First bypass: the enzymes', w: 5, h: 1,
       nodes: [
@@ -227,14 +227,14 @@ MDK.registerDeck({
   source: 'Lehninger 8th ed., §14.6, Fig. 14-30, 14-31',
   pages: '1988-2003',
   draft: true,
-  cols: [{ id: 'enz', label: 'Enzyme' }, { id: 'phase', label: 'Phase' }, { id: 'rx', label: 'Reaction' }, { id: 'note', label: 'Note' }],
+  cols: [{ id: 'enz', label: 'Enzyme' }, { id: 'rx', label: 'Reaction' }, { id: 'note', label: 'Note' }],
   items: [
-    { id: 'g6pd', cells: { enz: 'Glucose 6-phosphate dehydrogenase (G6PD)', phase: 'Oxidative', rx: 'Glucose 6-phosphate to 6-phosphoglucono-δ-lactone', note: 'NADP^+^ to NADPH; first step; essentially irreversible' } },
-    { id: 'lact', cells: { enz: 'Lactonase', phase: 'Oxidative', rx: '6-Phosphoglucono-δ-lactone to 6-phosphogluconate', note: 'Hydrolysis of the lactone' } },
-    { id: 'pgdh', cells: { enz: '6-Phosphogluconate dehydrogenase', phase: 'Oxidative', rx: '6-Phosphogluconate to ribulose 5-phosphate', note: 'Oxidation and decarboxylation; second NADPH and CO_2_' } },
-    { id: 'ppi', cells: { enz: 'Phosphopentose isomerase', phase: 'Oxidative', rx: 'Ribulose 5-phosphate to ribose 5-phosphate', note: 'Ketose to its aldose isomer' } },
-    { id: 'epi', cells: { enz: 'Epimerase', phase: 'Nonoxidative', rx: 'Ribulose 5-phosphate to xylulose 5-phosphate', note: 'First step of recycling to glucose 6-phosphate' } },
-    { id: 'tk', cells: { enz: 'Transketolase', phase: 'Nonoxidative', rx: 'Transfers a two-carbon fragment from a ketose to an aldose', note: 'Requires TPP; makes sedoheptulose 7-phosphate' } },
-    { id: 'ta', cells: { enz: 'Transaldolase', phase: 'Nonoxidative', rx: 'Moves a three-carbon fragment from sedoheptulose 7-phosphate to glyceraldehyde 3-phosphate', note: 'Gives fructose 6-phosphate and erythrose 4-phosphate; Lys Schiff base' } }
+    { id: 'g6pd', cells: { enz: 'Glucose 6-phosphate dehydrogenase (G6PD)', rx: 'Glucose 6-phosphate to 6-phosphoglucono-δ-lactone', note: 'Oxidative phase; NADP^+^ to NADPH; first step; essentially irreversible' } },
+    { id: 'lact', cells: { enz: 'Lactonase', rx: '6-Phosphoglucono-δ-lactone to 6-phosphogluconate', note: 'Oxidative phase; hydrolysis of the lactone' } },
+    { id: 'pgdh', cells: { enz: '6-Phosphogluconate dehydrogenase', rx: '6-Phosphogluconate to ribulose 5-phosphate', note: 'Oxidative phase; oxidation and decarboxylation; second NADPH and CO_2_' } },
+    { id: 'ppi', cells: { enz: 'Phosphopentose isomerase', rx: 'Ribulose 5-phosphate to ribose 5-phosphate', note: 'Oxidative phase; ketose to its aldose isomer' } },
+    { id: 'epi', cells: { enz: 'Epimerase', rx: 'Ribulose 5-phosphate to xylulose 5-phosphate', note: 'Nonoxidative phase; first step of recycling to glucose 6-phosphate' } },
+    { id: 'tk', cells: { enz: 'Transketolase', rx: 'Transfers a two-carbon fragment from a ketose to an aldose', note: 'Nonoxidative phase; requires TPP; makes sedoheptulose 7-phosphate' } },
+    { id: 'ta', cells: { enz: 'Transaldolase', rx: 'Moves a three-carbon fragment from sedoheptulose 7-phosphate to glyceraldehyde 3-phosphate', note: 'Nonoxidative phase; gives fructose 6-phosphate and erythrose 4-phosphate; Lys Schiff base' } }
   ]
 });

@@ -62,18 +62,13 @@ MDK.registerDeck({
   source: 'Lehninger 8th ed., §18.2, Figs 18-10, 18-11',
   pages: '2291-2294',
   draft: true,
-  cols: [{ id: 'enz', label: 'Enzyme' }, { id: 'loc', label: 'Compartment' }, { id: 'rx', label: 'Reaction' }],
+  cols: [{ id: 'enz', label: 'Enzyme' }, { id: 'rx', label: 'Compartment and reaction' }],
   items: [
-    { id: 'cps', cells: { enz: 'Carbamoyl phosphate synthetase I', loc: 'Mitochondrial matrix',
-        rx: 'NH_4_^+^ + HCO_3_^−^ + 2 ATP → carbamoyl phosphate (allosterically activated by N-acetylglutamate)' } },
-    { id: 'otc', cells: { enz: 'Ornithine transcarbamoylase', loc: 'Mitochondrial matrix',
-        rx: 'Carbamoyl phosphate + ornithine → citrulline + P_i_' } },
-    { id: 'ass', cells: { enz: 'Argininosuccinate synthetase', loc: 'Cytosol',
-        rx: 'Citrulline + aspartate + ATP → argininosuccinate, via citrullyl-AMP' } },
-    { id: 'asl', cells: { enz: 'Argininosuccinase', loc: 'Cytosol',
-        rx: 'Argininosuccinate → arginine + fumarate (the only reversible step)' } },
-    { id: 'arg', cells: { enz: 'Arginase', loc: 'Cytosol',
-        rx: 'Arginine + H_2_O → urea + ornithine' } }
+    { id: 'cps', cells: { enz: 'Carbamoyl phosphate synthetase I', rx: 'Matrix: NH_4_^+^ + HCO_3_^−^ + 2 ATP → carbamoyl phosphate (allosterically activated by N-acetylglutamate)' } },
+    { id: 'otc', cells: { enz: 'Ornithine transcarbamoylase', rx: 'Matrix: Carbamoyl phosphate + ornithine → citrulline + P_i_' } },
+    { id: 'ass', cells: { enz: 'Argininosuccinate synthetase', rx: 'Cytosol: Citrulline + aspartate + ATP → argininosuccinate, via citrullyl-AMP' } },
+    { id: 'asl', cells: { enz: 'Argininosuccinase', rx: 'Cytosol: Argininosuccinate → arginine + fumarate (the only reversible step)' } },
+    { id: 'arg', cells: { enz: 'Arginase', rx: 'Cytosol: Arginine + H_2_O → urea + ornithine' } }
   ]
 });
 
