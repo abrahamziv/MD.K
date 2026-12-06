@@ -36,9 +36,11 @@ for (const d of structureDecks) test(`deck "${d.id}" is well-formed`, () => {
   }
 });
 
-test('four exam subjects registered, and every deck belongs to one', () => {
-  assert.deepEqual(Object.keys(MDK.subjects), ['biochem', 'molbio', 'cellbio', 'physio']);
-  for (const d of decks) assert.ok(MDK.subjects[d.subject], `deck "${d.id}" has unknown subject "${d.subject}"`);
+test('every deck belongs to a real subject AND a real chapter of the syllabus', () => {
+  for (const d of decks) {
+    assert.ok(MDK.subjects[d.subject], `deck "${d.id}" has unknown subject "${d.subject}"`);
+    assert.ok(MDK.subjects[d.subject].chapters.some(c => c.n === d.chapter), `deck "${d.id}": chapter ${d.chapter} is not in the ${d.subject} syllabus`);
+  }
 });
 
 for (const d of tableDecks) test(`table deck "${d.id}" is well-formed`, () => {

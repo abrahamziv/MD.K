@@ -2,7 +2,7 @@
    type 'table': one item per row; a cell is a string, or an array when the row lists several values.
    Text markup: ^superscript^  _subscript_ */
 MDK.registerDeck({
-  id: 'enzyme-ions', subject: 'biochem', type: 'table',
+  id: 'enzyme-ions', subject: 'biochem', chapter: 6, type: 'table',
   title: 'טבלה 6-1: יונים כקופקטורים', subtitle: 'יונים אנאורגניים שהם קופקטורים לאנזימים',
   source: 'Lehninger, Principles of Biochemistry, 8th ed. — Table 6-1',
   cols: [{ id: 'ion', label: 'Ions' }, { id: 'enz', label: 'Enzymes' }],
@@ -19,7 +19,7 @@ MDK.registerDeck({
 });
 
 MDK.registerDeck({
-  id: 'coenzymes', subject: 'biochem', type: 'table',
+  id: 'coenzymes', subject: 'biochem', chapter: 6, type: 'table',
   title: 'טבלה 6-2: קואנזימים', subtitle: 'נשאים זמניים של אטומים או קבוצות פונקציונליות',
   source: 'Lehninger, Principles of Biochemistry, 8th ed. — Table 6-2',
   cols: [{ id: 'co', label: 'Coenzyme' }, { id: 'grp', label: 'Examples of chemical groups transferred' }, { id: 'diet', label: 'Dietary precursor in mammals' }],
@@ -37,7 +37,7 @@ MDK.registerDeck({
 });
 
 MDK.registerDeck({
-  id: 'enzyme-classes', subject: 'biochem', type: 'table',
+  id: 'enzyme-classes', subject: 'biochem', chapter: 6, type: 'table',
   title: 'טבלה 6-3: סיווג אנזימים', subtitle: 'International Classification of Enzymes',
   source: 'Lehninger, Principles of Biochemistry, 8th ed. — Table 6-3',
   cols: [{ id: 'no', label: 'Class number' }, { id: 'name', label: 'Class name' }, { id: 'rx', label: 'Type of reaction catalyzed' }],

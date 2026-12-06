@@ -16,7 +16,7 @@ weighted practice (missed cards come back more often), progress saved in the bro
 ```
 index.html                      entry point; lists all script files
 css/style.css                   all styling (light + dark)
-js/subjects.js                  the 4 exam subjects (opening screen)
+js/syllabus.js                  the 4 exam subjects + their chapters, copied from the syllabus PDF
 js/core.js                      registries, progress, sampling, distractors
 js/render.js                    structure data -> SVG
 js/app.js                       screens: landing (subjects), home, play, summary, browse
@@ -37,7 +37,7 @@ A game declares which deck types it supports with `types` (default `['structure'
 
 ## Adding a new deck
 1. Copy `js/decks/functional-groups.js` to `js/decks/<new-deck>.js`.
-2. Change `id`, `subject` (one of the ids in `js/subjects.js`), `title`, `subtitle`, `cats` and the `items`.
+2. Change `id`, `subject` (one of the ids in `js/syllabus.js`), `title`, `subtitle`, `cats` and the `items`.
 3. Add `<script src="js/decks/<new-deck>.js"></script>` in `index.html` under "decks".
 
 A deck tab appears on the home screen automatically.
