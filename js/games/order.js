@@ -160,7 +160,7 @@
           drag.raf = requestAnimationFrame(autoScroll);
         });
         function place(x, y) {
-          drag.py = y;
+          drag.py = y; drag.px = x;
           drag.ghost.style.transform = `translate(${x - drag.ox}px, ${y - drag.oy}px) rotate(-1.5deg)`;
           const others = cards().filter(c => c !== drag.card);
           let before = null;
@@ -175,6 +175,7 @@
           const bottom = Math.min(innerHeight, bar.getBoundingClientRect().top);
           if (y < top + edge) scrollBy(0, -Math.ceil((top + edge - y) / 5));
           else if (y > bottom - edge) scrollBy(0, Math.ceil((y - bottom + edge) / 5));
+          place(drag.px, drag.py);   // the list moved under a still pointer
           drag.raf = requestAnimationFrame(autoScroll);
         }
         function onMove(e) { if (drag && e.pointerId === drag.id) { e.preventDefault(); place(e.clientX, e.clientY); } }
