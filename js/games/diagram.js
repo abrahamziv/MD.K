@@ -131,7 +131,8 @@
             const cand = horiz
               ? [[mx, Math.min(a.cy - a.hh, b.cy - b.hh) - ph / 2 - 3], [mx, Math.max(a.cy + a.hh, b.cy + b.hh) + ph / 2 + 3]]
               : [[Math.max(a.cx + a.hw, b.cx + b.hw) + pw / 2 + 4, my], [Math.min(a.cx - a.hw, b.cx - b.hw) - pw / 2 - 4, my]];
-            const ok = cand.find(c => !hits({ x: c[0] - pw / 2, y: c[1] - ph / 2, w: pw, h: ph }, k)) || cand[0];
+            const box = c => ({ x: c[0] - pw / 2, y: c[1] - ph / 2, w: pw, h: ph }), inb = c => c[0] - pw / 2 >= 0 && c[0] + pw / 2 <= W && c[1] - ph / 2 >= -20;
+            const ok = cand.find(c => inb(c) && !hits(box(c), k)) || cand.find(c => inb(c)) || cand[0];
             mx = ok[0]; my = ok[1];
           }
           labels += `<g class="dg-lbl"><rect x="${f1(mx - pw / 2)}" y="${f1(my - ph / 2)}" width="${f1(pw)}" height="${f1(ph)}" rx="${f1(Math.min(9, ph / 2))}"/>${textEl(w, mx, my, 'dg-lt')}</g>`;
@@ -149,7 +150,7 @@
       nodes += `<g class="dg-n dg-${g.kind}${hole ? ' dg-hole' : ''}" data-id="${esc(n.id)}">${holeR}${shape}${textEl(g.w, g.cx, g.cy, 'dg-t')}</g>`;
     }
     const nat = W;
-    return `<svg direction="ltr" class="dg-svg" viewBox="0 0 ${W} ${H}" style="max-width:${nat}px;min-width:min(560px,${nat}px)" role="img" aria-label="${esc(item.title || 'תרשים')}" font-family="inherit">${defs}<g>${edges}</g><g>${nodes}</g><g>${labels}</g></svg>`;
+    return `<svg direction="ltr" class="dg-svg" viewBox="0 0 ${W} ${H}" style="max-width:${nat}px;min-width:${Math.round(Math.min(nat, Math.max(560, nat * .75)))}px" role="img" aria-label="${esc(item.title || 'תרשים')}" font-family="inherit">${defs}<g>${edges}</g><g>${nodes}</g><g>${labels}</g></svg>`;
   }
 
   MDK.diagramLogic = { wrap, textWidth: strW, nodeGeom, exitT, edgeSegment, pickHidden };
