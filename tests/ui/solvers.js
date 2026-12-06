@@ -78,7 +78,7 @@ function planFn({ deck, game, wrong }) {
       }
     } else if (game === 'tmcq') {
       const b = [...stage.querySelectorAll('.ask b')].map(txt);
-      const f = deck.cols.find(c => c.label === b[0]), t = deck.cols.find(c => c.label === b[1]);
+      const f = deck.cols.find(c => plain(c.label) === b[0]), t = deck.cols.find(c => plain(c.label) === b[1]);
       const prompt = txt(stage.querySelector('.tprompt'));
       const set = new Set();
       deck.items.forEach(r => { if (cellList(r, f.id).map(plain).includes(prompt)) cellList(r, t.id).forEach(v => set.add(plain(v))); });
@@ -135,7 +135,7 @@ function planFn({ deck, game, wrong }) {
     chips = [...stage.querySelectorAll('.schip:not(:disabled)')].map(el => ({ el, key: txt(el) }));
     const labelOf = bk => txt(bk.querySelector('.bk-h'));
     targets = bks.map(bk => ({ el: bk, drop: bk.querySelector('.bk-h') || bk,
-      expected: deck.items.filter(it => deck.groups[it.group] === labelOf(bk)).map(it => plain(it.text)) }));
+      expected: deck.items.filter(it => plain(deck.groups[it.group]) === labelOf(bk)).map(it => plain(it.text)) }));
   } else if (game === 'dlabel') {
     const title = txt(stage.querySelector('.dg-title'));
     const it = deck.items.find(x => x.title === title || plain(x.title) === title) || deck.items[0];   /* the title is shown raw (see report: ^ _ markup not rendered) */
