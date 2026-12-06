@@ -232,20 +232,22 @@ MDK.registerDeck({
 
 /* ---------- Table 19-5 ---------- */
 MDK.registerDeck({
-  id: 'ch19-atp-yield', subject: 'biochem', chapter: 19, type: 'table',
-  title: 'טבלה 19-5: תפוקת ATP מגלוקוז', subtitle: 'חמצון מלא של גלוקוז',
+  id: 'ch19-atp-yield', subject: 'biochem', chapter: 19, type: 'pairs',
+  title: 'טבלה 19-5: תפוקת ATP מגלוקוז', subtitle: 'מוצר ישיר ↔ ATP סופי',
   source: 'Lehninger 8th ed., Table 19-5 (ATP Yield from Complete Oxidation of Glucose)',
   pages: '2448-2449',
   draft: true,
-  cols: [{ id: 'proc', label: 'Process' }, { id: 'prod', label: 'Direct product' }, { id: 'atp', label: 'Final ATP' }],
+  labels: { a: 'Process: direct product', b: 'Final ATP' },
   items: [
-    { id: 'glyc-nadh', cells: { proc: 'Glycolysis', prod: '2 NADH (cytosolic)', atp: '3 or 5' } },
-    { id: 'glyc-atp',  cells: { proc: 'Glycolysis', prod: '2 ATP', atp: '2' } },
-    { id: 'pdh',       cells: { proc: 'Pyruvate oxidation (two per glucose)', prod: '2 NADH (mitochondrial matrix)', atp: '5' } },
-    { id: 'cac-nadh',  cells: { proc: 'Acetyl-CoA oxidation in citric acid cycle (two per glucose)', prod: '6 NADH (mitochondrial matrix)', atp: '15' } },
-    { id: 'cac-fadh',  cells: { proc: 'Acetyl-CoA oxidation in citric acid cycle (two per glucose)', prod: '2 FADH_2_', atp: '3' } },
-    { id: 'cac-atp',   cells: { proc: 'Acetyl-CoA oxidation in citric acid cycle (two per glucose)', prod: '2 ATP or 2 GTP', atp: '2' } },
-    { id: 'total',     cells: { proc: 'Total yield per glucose', prod: 'Sum of all the above', atp: '30 or 32' } }
+    { id: 'glyc-nadh', a: 'Glycolysis: 2 NADH (cytosolic)', b: '3 or 5 (3 with glycerol 3-phosphate shuttle, 5 with malate-aspartate)' },
+    { id: 'glyc-atp',  a: 'Glycolysis: 2 ATP', b: '2' },
+    { id: 'pdh',       a: 'Pyruvate oxidation: 2 NADH (matrix)', b: '5' },
+    { id: 'cac-nadh',  a: 'Citric acid cycle: 6 NADH (matrix)', b: '15' },
+    { id: 'cac-fadh',  a: 'Citric acid cycle: 2 FADH_2_', b: '3' },
+    { id: 'cac-atp',   a: 'Citric acid cycle: 2 ATP or 2 GTP', b: '2' },
+    { id: 'total',     a: 'Total yield per glucose', b: '30 or 32' },
+    { id: 'lactate',   a: 'Anaerobic glycolysis (lactate)', b: '2 ATP per glucose' },
+    { id: 'palm',      a: 'Palmitoyl-CoA, complete oxidation', b: '108 ATP' }
   ]
 });
 
