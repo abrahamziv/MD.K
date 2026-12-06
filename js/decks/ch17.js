@@ -112,9 +112,9 @@ MDK.registerDeck({
          { id: 'acc', label: 'Electron acceptor' }, { id: 'cac', label: 'Analogous citric acid cycle enzyme' }],
   items: [
     { id: 'st1', cells: { enz: 'Acyl-CoA dehydrogenase', rx: 'Acyl-CoA → trans-Δ^2^-enoyl-CoA', acc: 'FAD (then ETF)', cac: 'Succinate dehydrogenase' } },
-    { id: 'st2', cells: { enz: 'Enoyl-CoA hydratase', rx: 'trans-Δ^2^-Enoyl-CoA + H_2_O → L-β-hydroxyacyl-CoA', acc: 'None', cac: 'Fumarase' } },
+    { id: 'st2', cells: { enz: 'Enoyl-CoA hydratase', rx: 'trans-Δ^2^-Enoyl-CoA + H_2_O → L-β-hydroxyacyl-CoA', acc: 'None (water added)', cac: 'Fumarase' } },
     { id: 'st3', cells: { enz: 'β-Hydroxyacyl-CoA dehydrogenase', rx: 'L-β-Hydroxyacyl-CoA → β-ketoacyl-CoA', acc: 'NAD^+^', cac: 'Malate dehydrogenase' } },
-    { id: 'st4', cells: { enz: 'Thiolase (acyl-CoA acetyltransferase)', rx: 'β-Ketoacyl-CoA + CoA → acetyl-CoA + shortened acyl-CoA', acc: 'None', cac: 'None' } }
+    { id: 'st4', cells: { enz: 'Thiolase (acyl-CoA acetyltransferase)', rx: 'β-Ketoacyl-CoA + CoA → acetyl-CoA + shortened acyl-CoA', acc: 'None (thiolysis by CoA)', cac: 'None' } }
   ]
 });
 
