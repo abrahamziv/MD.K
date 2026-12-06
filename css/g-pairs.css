@@ -1,1 +1,13 @@
-/* styles for the pairs game (see docs/FORMATS.md) */
+/* styles for the pairs games (see docs/FORMATS.md); reuses .board .tgt .slot .tray .chip from style.css */
+.pmatch{padding-bottom:12px}
+.pm-board{grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.pm-board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pm-tgt{flex-direction:row;align-items:center;gap:10px}
+.pm-name{flex:1;min-height:44px;font-size:15px;font-weight:700;text-align:start;place-items:center start;overflow-wrap:anywhere}
+.pm-slot{flex:none;width:46%;min-height:46px;padding:2px 6px;text-align:start;overflow-wrap:anywhere;font-size:14px}
+.pm-got{color:var(--ok);font-weight:700}
+.pm-tgt.done .pm-slot{border-color:transparent}
+.pm-tray{max-height:34vh;overflow-y:auto}
+.pm-chip{text-align:start;font-size:14px;max-width:100%;cursor:pointer;overflow-wrap:anywhere}
+.pmatch.armed .pm-tgt:not(.done){border-color:var(--brand)}
+.drag-ghost.pm-chip{max-width:260px}
