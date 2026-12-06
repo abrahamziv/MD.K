@@ -66,16 +66,16 @@ MDK.registerDeck({
 
 MDK.registerDeck({
   id: 'ch02-gases', subject: 'biochem', chapter: 2, type: 'table', draft: true,
-  title: 'טבלה 2-2: מסיסות גזים במים', subtitle: 'קוטביות ומסיסות',
+  title: 'טבלה 2-2: מסיסות גזים במים', subtitle: 'מבנה ומסיסות',
   source: 'Lehninger 8th ed., §2.1, Table 2-2',
   pages: '266-268',
-  cols: [{ id: 'gas', label: 'Gas' }, { id: 'pol', label: 'Polarity' }, { id: 'sol', label: 'Solubility in water (g/L)' }],
+  cols: [{ id: 'gas', label: 'Gas' }, { id: 'struct', label: 'Structure' }, { id: 'sol', label: 'Solubility in water (g/L)' }],
   items: [
-    { id: 'n2', cells: { gas: 'Nitrogen (N≡N)', pol: 'Nonpolar', sol: '0.018 (40 °C)' } },
-    { id: 'o2', cells: { gas: 'Oxygen (O=O)', pol: 'Nonpolar', sol: '0.035 (50 °C)' } },
-    { id: 'co2', cells: { gas: 'Carbon dioxide (O=C=O)', pol: 'Nonpolar', sol: '0.97 (45 °C)' } },
-    { id: 'nh3', cells: { gas: 'Ammonia (NH_3_)', pol: 'Polar', sol: '900 (10 °C)' } },
-    { id: 'h2s', cells: { gas: 'Hydrogen sulfide (H_2_S)', pol: 'Polar', sol: '1,860 (40 °C)' } }
+    { id: 'n2', cells: { gas: 'Nitrogen', struct: 'N≡N', sol: '0.018 (40 °C)' } },
+    { id: 'o2', cells: { gas: 'Oxygen', struct: 'O=O', sol: '0.035 (50 °C)' } },
+    { id: 'co2', cells: { gas: 'Carbon dioxide', struct: 'O=C=O', sol: '0.97 (45 °C)' } },
+    { id: 'nh3', cells: { gas: 'Ammonia', struct: 'NH_3_', sol: '900 (10 °C)' } },
+    { id: 'h2s', cells: { gas: 'Hydrogen sulfide', struct: 'H_2_S', sol: '1,860 (40 °C)' } }
   ]
 });
 
@@ -145,7 +145,7 @@ MDK.registerDeck({
     { id: 'nh4', cells: { acid: 'Ammonium ion (NH_4_^+^)', base: 'Ammonia (NH_3_)', pka: '9.25' } },
     { id: 'his', cells: { acid: 'Histidine side chain (protonated imidazole)', base: 'Imidazole', pka: '6.0' } },
     { id: 'carbonic', cells: { acid: 'Carbonic acid (H_2_CO_3_)', base: 'Bicarbonate (HCO_3_^−^)', pka: '3.57 (37 °C)' } },
-    { id: 'co2', cells: { acid: 'CO_2_(aq), clinical conjugate acid', base: 'Bicarbonate (HCO_3_^−^) ', pka: '6.1 (combined)' } },
+    { id: 'co2', cells: { acid: 'CO_2_(aq), clinical conjugate acid', base: 'Bicarbonate (HCO_3_^−^)', pka: '6.1 (combined)' } },
     { id: 'glycooh', cells: { acid: 'Glycine carboxyl (—COOH)', base: '—COO^−^', pka: '2.34' } },
     { id: 'glynh3', cells: { acid: 'Glycine amino (—NH_3_^+^)', base: '—NH_2_', pka: '9.60' } }
   ]
@@ -177,5 +177,21 @@ MDK.registerDeck({
       steps: ['H^+^ added to blood in the tissues', 'Reaction 1 shifts: [H_2_CO_3_] increases', 'Reaction 2: [CO_2_(aq)] in blood increases', 'Reaction 3: pCO_2_ of gas in the lungs increases', 'The extra CO_2_ is exhaled'] },
     { id: 'hh-derive', title: 'Derivation of the Henderson-Hasselbalch equation',
       steps: ['Start with K_a_ = [H^+^][A^−^]/[HA]', 'Solve for [H^+^]', 'Take the negative logarithm of both sides', 'Substitute pH for −log [H^+^] and pK_a_ for −log K_a_', 'Invert the ratio (changes the sign): pH = pK_a_ + log([A^−^]/[HA])'] }
+  ]
+});
+
+MDK.registerDeck({
+  id: 'ch02-gas-polarity', subject: 'biochem', chapter: 2, type: 'sort', draft: true,
+  title: 'גזים קוטביים ולא-קוטביים', subtitle: 'מי מתמוסס היטב במים?',
+  source: 'Lehninger 8th ed., §2.1 (Nonpolar Gases Are Poorly Soluble in Water), Table 2-2',
+  pages: '266-268',
+  groups: { nonpolar: 'Nonpolar, poorly soluble', polar: 'Polar, dissolve readily' },
+  items: [
+    { id: 'n2', text: 'N_2_', group: 'nonpolar' },
+    { id: 'o2', text: 'O_2_', group: 'nonpolar' },
+    { id: 'co2', text: 'CO_2_', group: 'nonpolar' },
+    { id: 'nh3', text: 'NH_3_', group: 'polar' },
+    { id: 'h2s', text: 'H_2_S', group: 'polar' },
+    { id: 'no', text: 'NO', group: 'polar' }
   ]
 });
