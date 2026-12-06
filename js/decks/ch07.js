@@ -72,7 +72,7 @@
       const [x, y] = P[k];
       const lab = l => (l === 'OH' && x < 60) ? 'HO' : (l === 'NHCOCH_3_' ? l : l);
       if (up && !(o.wavy && k === 'C1')) g += L(x, y, x, y - 24) + T(x, y - 36, lab(up));
-      if (dn && !(o.wavy && k === 'C1')) g += L(x, y, x, y + 24) + T(x, y + 36, lab(dn));
+      if (dn && !(o.wavy && k === 'C1')) { const ox = (o.flip && k === 'C5') ? -14 : 0; g += L(x, y, x + ox * 0.6, y + 24) + T(x + ox, y + 36, lab(dn)); }
     }
     if (o.wavy) { const [x, y] = P.C1; const z = (s) => { let d = `M${x},${y}`; for (let i = 1; i <= 4; i++) d += ` L${x + (i % 2 ? 4 : -4)},${y + s * i * 6}`; return `<path d="${d}"/>`; }; g += z(-1) + z(1) + T(x, y - 36, 'OH') + T(x, y + 36, 'H'); }
     return { g, P, W };
@@ -90,8 +90,9 @@
       let { up, dn } = S[k]; if (o.flip) { const t = up; up = dn; dn = t; }
       const [x, y] = P[k];
       const lab = l => (l === 'OH' && x < 70) ? 'HO' : l;
-      if (up) g += L(x, y, x, y - 24) + T(x, y - 36, lab(up));
-      if (dn) g += L(x, y, x, y + 24) + T(x, y + 36, lab(dn));
+      const off = (k === 'C2' || k === 'C5') ? (x < 115 ? -16 : 16) : 0;
+      if (up) g += L(x, y, x + off * 0.6, y - 24) + T(x + off, y - 36, lab(up));
+      if (dn) g += L(x, y, x + off * 0.6, y + 24) + T(x + off, y + 36, lab(dn));
     }
     return { g, P, W };
   }
