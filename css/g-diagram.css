@@ -1,1 +1,34 @@
 /* styles for the diagram game (see docs/FORMATS.md) */
+.dgame{padding-bottom:24px}
+.dg-title,.dg-h{font-weight:700;font-size:16px;margin:4px 0 8px}
+.dg-sec{margin-bottom:22px}
+.dg-wrap{overflow-x:auto;background:var(--card2);border:1px solid var(--line);border-radius:var(--r);padding:10px;-webkit-overflow-scrolling:touch}
+.dg-card .fname{margin-bottom:6px}
+.fcard:has(.dg-card){grid-column:1/-1}
+.dg-svg{display:block;width:100%;height:auto;margin:0 auto;overflow:visible;color:var(--ink)}
+.dg-edge{stroke:var(--muted);stroke-width:2;fill:none}
+.dg-head{fill:var(--muted)}
+.dg-shape{fill:var(--brand-soft);stroke:var(--brand);stroke-width:1.8}
+.dg-oval .dg-shape{fill:var(--card);stroke:var(--brand)}
+.dg-plain .dg-shape{display:none}
+.dg-t{fill:var(--ink);font-weight:500}
+.dg-lbl rect{fill:var(--card2);stroke:var(--line);stroke-width:1}
+.dg-lt{fill:var(--ink);font-size:12px;font-weight:400}
+.dg-hole-r{fill:var(--brand-soft);stroke:var(--brand);stroke-width:2;stroke-dasharray:6 4;cursor:pointer;outline:none}
+.dg-hole .dg-shape,.dg-hole .dg-t,.dg-ok .dg-hole-r{display:none}
+.dg-hole-r:focus-visible{stroke-width:3.5}
+.dg-hole-r.over{fill:var(--brand);fill-opacity:.35;stroke-dasharray:none}
+.armed .dg-hole:not(.dg-ok) .dg-hole-r{animation:dgpulse 1.2s ease-in-out infinite}
+.dg-ok .dg-shape{fill:var(--ok-soft);stroke:var(--ok);stroke-width:2.2;display:inline}
+.dg-ok.dg-plain .dg-shape{display:none}
+.dg-ok .dg-t{fill:var(--ink);font-weight:700}
+.dg-hole-r.shake{animation:dgshake .4s;stroke:var(--bad);fill:var(--bad-soft)}
+@keyframes dgshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+@keyframes dgpulse{50%{fill-opacity:.55}}
+.dchip{padding:8px 12px;font-size:14px;text-align:start;cursor:pointer}
+.dchip.used{display:none}
+.dchip.lifted{opacity:.3}
+.dchip.nope{border-color:var(--bad);background:var(--bad-soft)}
+.dg-tray{max-height:32vh;overflow-y:auto;overscroll-behavior:contain;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+.dgame.complete .dg-tray{opacity:.4;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.dg-hole-r.shake,.armed .dg-hole-r{animation:none}}
