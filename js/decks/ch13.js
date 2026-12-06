@@ -64,12 +64,12 @@ MDK.registerDeck(Object.assign({}, CH13, {
   id: 'ch13-electron-carriers', type: 'table',
   title: 'נשאי אלקטרונים אוניברסליים', subtitle: 'NAD, NADP, FMN, FAD',
   source: 'Lehninger 8th ed., §13.4', pages: '1805-1818',
-  cols: [{ id: 'car', label: 'Carrier' }, { id: 'vit', label: 'Vitamin precursor' }, { id: 'e', label: 'Electrons accepted' }, { id: 'role', label: 'Role' }],
+  cols: [{ id: 'car', label: 'Carrier' }, { id: 'name', label: 'Full name' }, { id: 'role', label: 'Role' }],
   items: [
-    { id: 'nad', cells: { car: 'NAD^+^', vit: 'Niacin', e: 'Hydride ion (two electrons and one proton)', role: 'Oxidations, usually catabolic; freely diffusible between enzymes' } },
-    { id: 'nadp', cells: { car: 'NADP^+^', vit: 'Niacin', e: 'Hydride ion (two electrons and one proton)', role: 'NADPH is the usual coenzyme in reductions, nearly always anabolic' } },
-    { id: 'fmn', cells: { car: 'FMN', vit: 'Riboflavin', e: 'One or two electrons (one or two H atoms)', role: 'Tightly bound prosthetic group of flavoproteins' } },
-    { id: 'fad', cells: { car: 'FAD', vit: 'Riboflavin', e: 'One or two electrons (one or two H atoms)', role: 'Tightly bound prosthetic group of flavoproteins' } }
+    { id: 'nad', cells: { car: 'NAD^+^', name: 'Nicotinamide adenine dinucleotide', role: 'Niacin-derived; accepts a hydride ion; oxidations, usually catabolic; freely diffusible' } },
+    { id: 'nadp', cells: { car: 'NADP^+^', name: 'Nicotinamide adenine dinucleotide phosphate', role: 'Niacin-derived; accepts a hydride ion; NADPH is the usual coenzyme in reductions, anabolic' } },
+    { id: 'fmn', cells: { car: 'FMN', name: 'Flavin mononucleotide', role: 'Riboflavin-derived; tightly bound prosthetic group of flavoproteins; fully reduced form FMNH_2_' } },
+    { id: 'fad', cells: { car: 'FAD', name: 'Flavin adenine dinucleotide', role: 'Riboflavin-derived; tightly bound prosthetic group of flavoproteins; fully reduced form FADH_2_' } }
   ]
 }));
 

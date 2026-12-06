@@ -2,7 +2,7 @@
 .dgame{padding-bottom:24px}
 .dg-title,.dg-h{font-weight:700;font-size:16px;margin:4px 0 8px}
 .dg-sec{margin-bottom:22px}
-.dg-wrap{overflow-x:auto;background:var(--card2);border:1px solid var(--line);border-radius:var(--r);padding:10px;-webkit-overflow-scrolling:touch}
+.dg-wrap{overflow-x:auto;background:var(--card2);border:1px solid var(--line);border-radius:var(--r);padding:24px 10px 22px;-webkit-overflow-scrolling:touch}
 .dg-card .fname{margin-bottom:6px}
 .fcard:has(.dg-card){grid-column:1/-1}
 .dg-svg{display:block;width:100%;height:auto;margin:0 auto;overflow:visible;color:var(--ink)}

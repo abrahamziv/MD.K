@@ -21,6 +21,8 @@
     const e = add(0, y, 'CH₂OH'); b.push([prev, e]);
     return { a, b, h };
   }
+  const DHA = '<line x1="85" y1="42" x2="85" y2="82"/><line x1="85" y1="110" x2="85" y2="150"/><line x1="98" y1="94" x2="128" y2="94"/><line x1="98" y1="100" x2="128" y2="100"/>' +
+    ['<text x="85" y="26">CH₂OH</text>', '<text x="85" y="96">C</text>', '<text x="142" y="97">O</text>', '<text x="85" y="166">CH₂OH</text>'].map(t => t.replace('<text', '<text fill="currentColor" stroke="none" font-size="17" text-anchor="middle" dominant-baseline="central"')).join('');
   const F = (id, name, cat, confuse, top, rows) => ({ id, name, cat, confuse, s: fischer(top, rows) });
 
   MDK.registerDeck({
@@ -31,7 +33,7 @@
     items: [
       F('d-glyceraldehyde', 'D-Glyceraldehyde', 'ALDO', ['l-glyceraldehyde', 'dha'], 'CHO', ['R']),
       F('l-glyceraldehyde', 'L-Glyceraldehyde', 'ALDO', ['d-glyceraldehyde', 'dha'], 'CHO', ['L']),
-      F('dha', 'Dihydroxyacetone', 'KETO', ['d-glyceraldehyde', 'd-ribulose'], 'KET', []),
+      { id: 'dha', name: 'Dihydroxyacetone', cat: 'KETO', confuse: ['d-glyceraldehyde', 'd-ribulose'], img: { w: 170, h: 190, body: DHA } },
       F('d-ribose', 'D-Ribose', 'ALDO', ['deoxyribose', 'd-ribulose', 'd-glucose'], 'CHO', ['R', 'R', 'R']),
       F('deoxyribose', '2-Deoxy-D-ribose', 'ALDO', ['d-ribose'], 'CHO', ['H2', 'R', 'R']),
       F('d-ribulose', 'D-Ribulose', 'KETO', ['d-ribose', 'dha'], 'KET', ['R', 'R']),
@@ -46,8 +48,11 @@
   const sub = s => s.replace(/_(\d)_/g, '<tspan font-size="10" dy="4">$1</tspan><tspan dy="-4"></tspan>');
   const T = (x, y, s) => `<text x="${x}" y="${y}" fill="currentColor" stroke="none" font-size="15" text-anchor="middle" dominant-baseline="central">${sub(s)}</text>`;
   const L = (x1, y1, x2, y2, w) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"${w ? ` stroke-width="${w}"` : ''}/>`;
+  const edge = (P, p, q, w) => { let [x1, y1] = P[p], [x2, y2] = P[q]; const d = Math.hypot(x2 - x1, y2 - y1), t = 10 / d;
+    if (p === 'O') { x1 += (x2 - x1) * t; y1 += (y2 - y1) * t; } if (q === 'O') { x2 -= (x2 - x1) * t * 1; y2 -= (y2 - y1) * t * 1; }
+    return L(x1.toFixed(1), y1.toFixed(1), x2.toFixed(1), y2.toFixed(1), w); };
   // pyranose: ring atoms C1..C5,O (local coords); D-series substituents by Fischer side
-  const PYR = { C1: [200, 82], C2: [172, 125], C3: [85, 125], C4: [45, 82], C5: [85, 48], O: [155, 48] };
+  const PYR = { C1: [200, 109], C2: [172, 164], C3: [85, 164], C4: [45, 109], C5: [85, 54], O: [155, 54] };
   const OHDIR = { glc: ['d', 'u', 'd'], man: ['u', 'u', 'd'], gal: ['d', 'u', 'u'] }; // C2,C3,C4: OH down/up
   // ring drawing. opts: sugar, c1: {up,dn}, c4: {up,dn} overrides, c2: label override, flip, dx
   function pyranose(o) {
@@ -60,10 +65,10 @@
     if (o.c4) S.C4 = o.c4;
     let g = '';
     const ring = [['C5', 'O', 1.4], ['O', 'C1', 2], ['C1', 'C2', 2.4], ['C2', 'C3', 5], ['C3', 'C4', 2.4], ['C4', 'C5', 2]];
-    for (const [p, q, w] of ring) g += L(P[p][0], P[p][1], P[q][0], P[q][1], w);
-    g += T(P.O[0], P.O[1] - 1, 'O').replace('fill="currentColor"', 'fill="var(--bg, #fff)"').replace('<text', '<text stroke="none"').replace(/<text/, '<text');
+    for (const [p, q, w] of ring) g += edge(P, p, q, w);
+    g += T(P.O[0], P.O[1], 'O');
     for (const k of ['C1', 'C2', 'C3', 'C4', 'C5']) {
-      let { up, dn } = S[k]; if (o.flip && k !== 'C5') { const t = up; up = dn; dn = t; }
+      let { up, dn } = S[k]; if (o.flip) { const t = up; up = dn; dn = t; }
       const [x, y] = P[k];
       const lab = l => (l === 'OH' && x < 60) ? 'HO' : (l === 'NHCOCH_3_' ? l : l);
       if (up && !(o.wavy && k === 'C1')) g += L(x, y, x, y - 24) + T(x, y - 36, lab(up));
@@ -73,16 +78,16 @@
     return { g, P, W };
   }
   // furanose (fructose): O top, C2 right, C3/C4 front, C5 left
-  const FUR = { C2: [175, 72], C3: [150, 120], C4: [80, 120], C5: [55, 72], O: [115, 38] };
+  const FUR = { C2: [175, 92], C3: [150, 150], C4: [80, 150], C5: [55, 92], O: [115, 52] };
   function furanose(o) {
     const P = {}, W = 235, fx = x => o.flip ? W - x : x;
     for (const k in FUR) P[k] = [fx(FUR[k][0]), FUR[k][1]];
     const S = { C2: o.c2, C3: { up: 'OH', dn: 'H' }, C4: { up: 'H', dn: 'OH' }, C5: { up: 'HOCH_2_', dn: 'H' } };
     let g = '';
-    for (const [p, q, w] of [['C5', 'O', 2], ['O', 'C2', 2], ['C2', 'C3', 2.4], ['C3', 'C4', 5], ['C4', 'C5', 2.4]]) g += L(P[p][0], P[p][1], P[q][0], P[q][1], w);
-    g += T(P.O[0], P.O[1] - 1, 'O');
+    for (const [p, q, w] of [['C5', 'O', 2], ['O', 'C2', 2], ['C2', 'C3', 2.4], ['C3', 'C4', 5], ['C4', 'C5', 2.4]]) g += edge(P, p, q, w);
+    g += T(P.O[0], P.O[1], 'O');
     for (const k of ['C2', 'C3', 'C4', 'C5']) {
-      let { up, dn } = S[k]; if (o.flip && k !== 'C5') { const t = up; up = dn; dn = t; }
+      let { up, dn } = S[k]; if (o.flip) { const t = up; up = dn; dn = t; }
       const [x, y] = P[k];
       const lab = l => (l === 'OH' && x < 70) ? 'HO' : l;
       if (up) g += L(x, y, x, y - 24) + T(x, y - 36, lab(up));
@@ -91,7 +96,7 @@
     return { g, P, W };
   }
   const wrap = (w, h, body) => ({ w, h, body });
-  const single = r => wrap(r.W, 175, r.g);
+  const single = r => wrap(r.W, 215, r.g);
   const NONE = null;
   const pyrA = (sugar, anom) => pyranose({ sugar, c1: anom === 'a' ? { up: 'H', dn: 'OH' } : { up: 'OH', dn: 'H' } });
   // disaccharide: left ring (anomeric C1 bridge) + right ring; bridge oxygen between
@@ -103,7 +108,7 @@
     g += `<path d="M${x1},${y1} Q${x1 + 5},${oy} ${ox - 14},${oy}" fill="none"/><path d="M${ox + 14},${oy} Q${x2 - 5},${oy} ${x2},${y2}" fill="none"/>` + T(ox, oy, 'O');
     g += `<text x="${x1 + 20}" y="${y1 + 10}" fill="currentColor" stroke="none" font-size="14" font-style="italic" text-anchor="middle">${anomLabel}</text>`;
     if (rightAnomLabel) g += `<text x="${x2 - 20}" y="${y1 + 10}" fill="currentColor" stroke="none" font-size="14" font-style="italic" text-anchor="middle">${rightAnomLabel}</text>`;
-    return wrap(DX + Math.max(left.W, right.W), 175, g);
+    return wrap(DX + Math.max(left.W, right.W), 215, g);
   }
   const glcAlphaBridge = () => pyranose({ sugar: 'glc', c1: { up: 'H', dn: NONE } });
   const glcBetaBridge = () => pyranose({ sugar: 'glc', c1: { up: NONE, dn: 'H' } });
@@ -115,7 +120,7 @@
   const maltose = di(glcAlphaBridge(), reducingGlcWavy(), 'α');
   const lactose = di(galBetaBridge(), reducingGlc(), 'β');
   const cellulose = di(glcBetaBridge(), reducingGlc(), 'β');
-  const sucroseFru = Object.assign(furanose({ flip: true, c2: { up: 'CH_2_OH', dn: NONE } }), { bridge: 'C2' });
+  const sucroseFru = Object.assign(furanose({ flip: true, c2: { up: NONE, dn: 'CH_2_OH' } }), { bridge: 'C2' });
   const sucrose = di(glcAlphaBridge(), sucroseFru, 'α', null, 'β');
   const trehaloseR = Object.assign(pyranose({ sugar: 'glc', flip: true, c1: { up: 'OH', dn: 'H' } }), { bridge: 'C1' });
   const trehalose = di(glcAlphaBridge(), Object.assign(pyranose({ sugar: 'glc', flip: true, c1: { up: 'H', dn: NONE } }), { bridge: 'C1' }), 'α', null, 'α');

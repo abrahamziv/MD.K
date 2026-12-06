@@ -111,22 +111,32 @@
     let edges = '', labels = '';
     if (!opts.onlyHoles) {
       const has = new Set(item.edges.map(e => e[0] + '>' + e[1]));
+      const segs = [];
       for (const e of item.edges) {
-        const a = G[e[0]], b = G[e[1]]; if (!a || !b || a === b) continue;
-        const s = edgeSegment(a, b, has.has(e[1] + '>' + e[0]) ? 7 : 0);
+        const a = G[e[0]], b = G[e[1]]; if (!a || !b || a === b) { segs.push(null); continue; }
+        segs.push(edgeSegment(a, b, has.has(e[1] + '>' + e[0]) ? 7 : 0));
+      }
+      const hits = (r, k) => segs.some((q, m) => { if (!q || m === k) return false;
+        for (let t = 0; t <= 24; t++) { const x = q.x1 + (q.x2 - q.x1) * t / 24, y = q.y1 + (q.y2 - q.y1) * t / 24;
+          if (x > r.x - 2 && x < r.x + r.w + 2 && y > r.y - 2 && y < r.y + r.h + 2) return true; } return false; });
+      item.edges.forEach((e, k) => {
+        const a = G[e[0]], b = G[e[1]], s = segs[k]; if (!s) return;
         edges += `<line class="dg-edge" x1="${f1(s.x1)}" y1="${f1(s.y1)}" x2="${f1(s.x2)}" y2="${f1(s.y2)}" marker-end="url(#${id})"/>`;
         if (e[2]) {
           const len = Math.hypot(s.x2 - s.x1, s.y2 - s.y1), horiz = Math.abs(s.x2 - s.x1) >= Math.abs(s.y2 - s.y1);
           const one = wrap(e[2], 170, EFS, 10), short = len < one.width + 30;
           const w = short ? one : wrap(e[2], Math.max(60, Math.min(150, len - 18)), EFS, 10);
           let mx = (s.x1 + s.x2) / 2, my = (s.y1 + s.y2) / 2; const pw = w.width + 14, ph = w.height + 6;
-          if (short) {                       // arrow too short for its label: put the label beside it, clear of the nodes
-            if (horiz) my = Math.min(a.cy - a.hh, b.cy - b.hh) - ph / 2 - 3;
-            else mx = Math.max(a.cx + a.hw, b.cx + b.hw) + pw / 2 + 4;
+          if (short) {                       // arrow too short for its label: put the label beside it, clear of the nodes and other arrows
+            const cand = horiz
+              ? [[mx, Math.min(a.cy - a.hh, b.cy - b.hh) - ph / 2 - 3], [mx, Math.max(a.cy + a.hh, b.cy + b.hh) + ph / 2 + 3]]
+              : [[Math.max(a.cx + a.hw, b.cx + b.hw) + pw / 2 + 4, my], [Math.min(a.cx - a.hw, b.cx - b.hw) - pw / 2 - 4, my]];
+            const ok = cand.find(c => !hits({ x: c[0] - pw / 2, y: c[1] - ph / 2, w: pw, h: ph }, k)) || cand[0];
+            mx = ok[0]; my = ok[1];
           }
           labels += `<g class="dg-lbl"><rect x="${f1(mx - pw / 2)}" y="${f1(my - ph / 2)}" width="${f1(pw)}" height="${f1(ph)}" rx="${f1(Math.min(9, ph / 2))}"/>${textEl(w, mx, my, 'dg-lt')}</g>`;
         }
-      }
+      });
     }
     let nodes = '';
     for (const n of item.nodes) {
